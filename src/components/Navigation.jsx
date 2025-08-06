@@ -5,7 +5,7 @@ function Navigation({ activeSection, onSectionChange, darkMode, onDarkModeToggle
     { id: 'blog', label: 'Blog' },
     { id: 'education', label: 'Education' },
     { id: 'experience', label: 'Experience & Skills' },
-    { id: 'projects', label: 'Projects' }
+    { id: 'additional', label: 'Additional' }
   ]
 
   return (

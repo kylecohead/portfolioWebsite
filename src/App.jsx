@@ -5,7 +5,7 @@ import Navigation from './components/Navigation'
 import BlogSection from './components/BlogSection'
 import Education from './components/Education'
 import Experience from './components/Experience'
-import Projects from './components/Projects'
+import Additional from './components/Additional'
 
 function App() {
   const [darkMode, setDarkMode] = useState(false)
@@ -25,8 +25,8 @@ function App() {
         return <Education />
       case 'experience':
         return <Experience />
-      case 'projects':
-        return <Projects />
+      case 'additional':
+        return <Additional />
       case 'blog':
       default:
         return <BlogSection />
