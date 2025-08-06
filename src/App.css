@@ -8,8 +8,8 @@
   /* Light mode colors */
   --bg-color: linear-gradient(135deg, #ffffff 0%, #a4a4a4 100%);
   --text-color: #1f1f1f84;
-  --card-bg: #d3d3d3;
-  --profile-bg:  #d3d3d3;
+  --card-bg: rgba(226, 226, 226, 0.7);
+  --profile-bg:  rgba(226, 226, 226, 0.7);
   --border-color:rgba(28, 28, 28, 0.1);
   --primary-color: #978cd7;
   --secondary-color: #534ca9;
@@ -19,8 +19,8 @@
   /* Dark mode colors */
   --bg-color: linear-gradient(135deg, #1d1d1d 0%, #000000 100%);
   --text-color: #ecf0f1;
-  --card-bg: rgba(32, 32, 32, 0.9);
-  --profile-bg: rgba(32, 32, 32, 0.9);
+  --card-bg: rgba(32, 32, 32, 0.7);
+  --profile-bg: rgba(32, 32, 32, 0.7);
   --border-color: rgba(160, 160, 160, 0.1);
   --primary-color: #5e78b4;
   --secondary-color: #001c8d;
@@ -43,8 +43,10 @@ body {
 .main-content {
   flex: 1;
   padding: 40px;
+  padding-top: 100px; /* Account for fixed navigation over main content */
   background: transparent;
   overflow-y: auto;
+  position: relative;
 }
 
 @media (max-width: 768px) {
