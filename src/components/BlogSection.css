@@ -11,7 +11,7 @@
   font-size: 2.5em;
   font-weight: 700;
   margin: 0 0 15px 0;
-  background: linear-gradient(135deg, #969aff 0%, #051e7a 100%);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -20,7 +20,7 @@
 
 .blog-section-subtitle {
   font-size: 1.2em;
-  color: #7f8c8d;
+  color: var(--text-color);
   margin: 0;
   max-width: 600px;
   margin-left: auto;

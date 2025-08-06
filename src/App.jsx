@@ -1,14 +1,89 @@
+import { useState, useEffect } from 'react'
 import './App.css'
 import Profile from './components/Profile'
 import BlogSection from './components/BlogSection'
 import BlogPost from './components/BlogPost'
 
 function App() {
+  const [darkMode, setDarkMode] = useState(false)
+
+  useEffect(() => {
+    if (darkMode) {
+      document.body.classList.add('dark-mode')
+    } else {
+      document.body.classList.remove('dark-mode')
+    }
+  }, [darkMode])
+
   return (
     <div className="app-container">
       <Profile />
       
       <div className="main-content">
+        {/* Light and dark mode toggle button */}
+        <div 
+          onClick={() => setDarkMode(!darkMode)}
+          style={{
+            position: 'fixed',
+            top: '20px',
+            right: '20px',
+            zIndex: 1000,
+            width: '80px',
+            height: '40px',
+            borderRadius: '25px',
+            background: darkMode ? 'linear-gradient(125deg, var(--primary-color) 0%, var(--secondary-color) 100%)' : 'linear-gradient(125deg, var(--primary-color) 0%, var(--secondary-color) 100%)',
+            cursor: 'pointer',
+            transition: 'background 0.3s ease',
+            display: 'flex',
+            alignItems: 'center',
+            padding: '4px',
+            boxShadow: '0 4px 15px rgba(0,0,0,0.2)',
+            border: darkMode ? '2px solid #34495e' : '2px solid #bdc3c7'
+          }}
+        >
+          {/* Sliding Circle */}
+          <div
+            style={{
+              width: '30px',
+              height: '30px',
+              borderRadius: '50%',
+              background: darkMode ? 'var(--card-bg)' : 'var(--card-bg)',
+              transform: darkMode ? 'translateX(38px)' : 'translateX(0px)',
+              transition: 'transform 0.3s ease',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: '14px',
+              boxShadow: '0 2px 8px rgba(0,0,0,0.3)'
+            }}
+          >
+          </div>
+          
+          {/* Background Icons */}
+          <div
+            style={{
+              position: 'absolute',
+              left: '11px',
+              fontSize: '16px',
+              opacity: darkMode ? 0.3 : 0.7,
+              transition: 'opacity 0.3s ease'
+            }}
+          >
+            ☀︎
+          </div>
+          <div
+            style={{
+              position: 'absolute',
+              right: '12px',
+              fontSize: '16px',
+              opacity: darkMode ? 0.7 : 0.3,
+              transition: 'opacity 0.3s ease'
+            }}
+          >
+            ☾
+          </div>
+        </div>
+
         <BlogSection 
           title="GIT Bisect"
           subtitle="Welcome to my blog, it's a Web Dev project coded by me!"
