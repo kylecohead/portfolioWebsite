@@ -1,7 +1,7 @@
 // BlogPost.jsx - Individual blog post display component
 import './BlogPost.css';
 
-function BlogPost({ post, onDelete }) {
+function BlogPost({ post, onDelete, onEdit }) {
   // If no other blog posts, show my initial blog post
   if (!post) {
     return (
@@ -48,6 +48,13 @@ function BlogPost({ post, onDelete }) {
     }
   };
 
+  // Handles post editing
+  const handleEdit = () => {
+    if (onEdit) {
+      onEdit(post); // Call the edit function and pass post data
+    }
+  };
+
   // Formats content with line breaks (Reference: Claude - for help on how to do this)
   const formatContent = (content) => {
     // Split content using line breaks and create paragraphs 
@@ -66,17 +73,31 @@ function BlogPost({ post, onDelete }) {
         <h2 className="blog-post-title">{post.title}</h2>
         <div className="blog-post-meta">
           <span className="blog-post-date">{post.date}</span>
-          {/* Show delete button if onDelete function is provided */}
-          {onDelete && (
-            <button 
-              onClick={handleDelete}
-              className="delete-post-btn"
-              aria-label={`Delete post: ${post.title}`}
-              title="Delete this post"
-            >
-              Delete
-            </button>
-          )}
+          {/* Action buttons container */}
+          <div className="post-actions">
+            {/* Show edit button if onEdit function is provided */}
+            {onEdit && (
+              <button 
+                onClick={handleEdit}
+                className="edit-post-btn"
+                aria-label={`Edit post: ${post.title}`}
+                title="Edit this post"
+              >
+                Edit
+              </button>
+            )}
+            {/* Show delete button if onDelete function is provided */}
+            {onDelete && (
+              <button 
+                onClick={handleDelete}
+                className="delete-post-btn"
+                aria-label={`Delete post: ${post.title}`}
+                title="Delete this post"
+              >
+                Delete
+              </button>
+            )}
+          </div>
         </div>
       </div>
 

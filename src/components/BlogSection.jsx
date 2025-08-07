@@ -3,12 +3,14 @@ import { useState, useEffect } from 'react';
 import './BlogSection.css';
 import BlogPost from './BlogPost';
 import BlogPostForm from './BlogPostForm';
-import { getAllBlogPosts, addBlogPost, deleteBlogPost } from '../data/blogData';
+import { getAllBlogPosts, addBlogPost, deleteBlogPost, updateBlogPost } from '../data/blogData';
 
 function BlogSection() {
   // State management for blog posts and user interface
   const [blogPosts, setBlogPosts] = useState([]); // Array of all blog posts
   const [showCreateForm, setShowCreateForm] = useState(false); // Toggle for create form visibility
+  const [showEditForm, setShowEditForm] = useState(false); // Toggle for edit form visibility
+  const [editingPost, setEditingPost] = useState(null); // Post being edited
   const [isLoading, setIsLoading] = useState(true); // Loading state
 
   // Load blog posts
@@ -58,9 +60,44 @@ function BlogSection() {
     }
   };
 
-  // Function to cancel form creation
+  // Function to handle editing a blog post
+  const handleEditPost = (post) => {
+    // Set the post to be edited and show the edit form
+    setEditingPost(post);
+    setShowEditForm(true);
+    setShowCreateForm(false); // Make sure create form is hidden
+  };
+
+  // Function to handle updating an existing blog post
+  const handleUpdatePost = (postData) => {
+    try {
+      // Update the post in data storage
+      const updatedPost = updateBlogPost(editingPost.id, postData);
+      
+      if (updatedPost) {
+        // Update local state with the updated post
+        setBlogPosts(prevPosts => 
+          prevPosts.map(post => 
+            post.id === editingPost.id ? updatedPost : post
+          )
+        );
+        
+        // Hide edit form and clear editing state
+        setShowEditForm(false);
+        setEditingPost(null);
+        
+        // console.log('Blog post updated successfully!', updatedPost);
+      }
+    } catch (error) {
+      console.error('Error updating blog post:', error);
+    }
+  };
+
+  // Function to cancel form creation or editing
   const handleCancelCreate = () => {
     setShowCreateForm(false);
+    setShowEditForm(false);
+    setEditingPost(null);
   };
 
   // Show loading state
@@ -83,6 +120,19 @@ function BlogSection() {
         <BlogPostForm 
           onSubmit={handleCreatePost}
           onCancel={handleCancelCreate}
+        />
+      </section>
+    );
+  }
+
+  // Show edit form if user clicked "Edit" on a post
+  if (showEditForm && editingPost) {
+    return (
+      <section className="blog-section">
+        <BlogPostForm 
+          onSubmit={handleUpdatePost}
+          onCancel={handleCancelCreate}
+          initialData={editingPost} // Pass the post data so form can display with original content
         />
       </section>
     );
@@ -119,7 +169,8 @@ function BlogSection() {
             <BlogPost 
               key={post.id}
               post={post}
-              onDelete={handleDeletePost}
+              onDelete={handleDeletePost} // Pass the delete handler
+              onEdit={handleEditPost} // Pass the edit handler
             />
           ))
         )}
