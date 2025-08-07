@@ -1,0 +1,280 @@
+/* BlogPostForm.css - Styling for blog post creation page */
+
+.blog-post-form-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  background: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.blog-post-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.blog-post-form h2 {
+  color: var(--primary-color);
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-weight: 500;
+  color: var(--text-color);
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group textarea {
+  /* Input and text area*/
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--card-bg);
+  color: var(--text-color);
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  /* when input box is selected (ie focussed) */
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(151, 140, 215, 0.2);
+}
+
+.form-group input.error,
+.form-group textarea.error {
+  /* Error - empty or other */
+  border-color: #e74c3c;
+  box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.2);
+}
+
+.error-message {
+  /* Error message */
+  color: #e74c3c;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Tags Input Section */
+.tags-input-container {
+  display: flex;
+  gap: 10px;
+}
+
+.tags-input-container input {
+  /* Tag input field - run full width */
+  flex: 1;
+}
+
+.add-tag-btn {
+  /* Add tag button */
+  padding: 12px 16px;
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.3s ease;
+}
+
+.add-tag-btn:hover {
+  /* Add tag button hover, before click */
+  background: var(--secondary-color);
+}
+
+.tags-display {
+  /* Display added tags */
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.tag-item {
+  /* Individual tag styling */
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  background: var(--secondary-color);
+  color: white;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  gap: 6px;
+}
+
+.remove-tag-btn {
+  /* Remove tag button */
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  padding: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease;
+}
+
+.remove-tag-btn:hover {
+  /* Hover over remove tag "X" */
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Image Upload Section */
+.file-input {
+  padding: 8px;
+  cursor: pointer;
+}
+
+.images-preview {
+  /* Image previews */
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.image-preview-item {
+  /* Individual image preview */
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--card-bg);
+}
+
+.preview-image {
+  /* Preview image style */
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  display: block;
+}
+
+.image-info {
+  /* Image info */
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.image-name {
+  /* Image filename */
+  font-size: 12px;
+  color: var(--text-color);
+  word-break: break-word;
+  flex: 1;
+  margin-right: 10px;
+}
+
+.remove-image-btn {
+  /* Remove image button */
+  background: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.remove-image-btn:hover {
+  /* Hover over remove image button - darken */
+  background: #c0392b;
+}
+
+/* Form Actions */
+.form-actions {
+  /* Container for form buttons */
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.submit-btn,
+.cancel-btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 120px;
+}
+
+.submit-btn {
+  /* Submit button specific */
+  background: var(--primary-color);
+  color: white;
+}
+
+.submit-btn:hover {
+  /* Hover over submit button */
+  background: var(--secondary-color);
+  transform: translateY(-1px);
+}
+
+.cancel-btn {
+  /* Cancel button specific */
+  background: transparent;
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+}
+
+.cancel-btn:hover {
+  /* Hover over cancel button */
+  background: var(--border-color);
+}
+
+/* Responsive Design (for mobile versions) */
+@media (max-width: 768px) {
+  .blog-post-form-container {
+    /* Mobile adjustments */
+    padding: 15px;
+    margin: 10px;
+  }
+  
+  .tags-input-container {
+    /* Stack tag inputs vertically on mobile */
+    flex-direction: column;
+  }
+  
+  .images-preview {
+    /* Single column for images on mobile */
+    grid-template-columns: 1fr;
+  }
+  
+  .form-actions {
+    /* Stack form buttons vertically on mobile */
+    flex-direction: column;
+  }
+  
+  .submit-btn,
+  .cancel-btn {
+    /* Full width buttons on mobile */
+    width: 100%;
+  }
+}

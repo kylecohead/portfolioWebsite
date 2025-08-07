@@ -5,6 +5,47 @@
 .blog-section-header {
   text-align: center;
   margin-bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Create new post button */
+.create-post-btn {
+  background: linear-gradient(125deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(151, 140, 215, 0.3);
+}
+
+.create-post-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(151, 140, 215, 0.4);
+}
+
+/* Loading and no posts messages */
+.loading-message,
+.no-posts-message {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-color);
+  font-size: 1.1em;
+}
+
+.loading-message {
+  font-style: italic;
+}
+
+.no-posts-message p {
+  margin: 0;
+  opacity: 0.7;
 }
 
 .blog-section-title {
