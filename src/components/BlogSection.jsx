@@ -11,16 +11,11 @@ function BlogSection() {
   const [showCreateForm, setShowCreateForm] = useState(false); // Toggle for create form visibility
   const [showEditForm, setShowEditForm] = useState(false); // Toggle for edit form visibility
   const [editingPost, setEditingPost] = useState(null); // Post being edited
-  const [isLoading, setIsLoading] = useState(true); // Loading state
 
   // Load blog posts
   useEffect(() => {
-    // Simulate loading delay (maybe not nessecary, definitely not in production)
-    setTimeout(() => {
-      const posts = getAllBlogPosts(); // Get all posts
-      setBlogPosts(posts);
-      setIsLoading(false);
-    }, 500);
+    const posts = getAllBlogPosts(); // Get all posts
+    setBlogPosts(posts);
   }, []);
 
   // Function to handle creating a new blog post
@@ -99,19 +94,6 @@ function BlogSection() {
     setShowEditForm(false);
     setEditingPost(null);
   };
-
-  // Show loading state
-  if (isLoading) {
-    return (
-      <section className="blog-section">
-        <div className="blog-section-header">
-          <h1 className="blog-section-title">GIT Bisect</h1>
-          <p className="blog-section-subtitle">Welcome to my blog, it's a Web Dev project coded by me!</p>
-        </div>
-        <div className="loading-message">Loading blog posts...</div>
-      </section>
-    );
-  }
 
   // Show create form if user clicked "Create New Post"
   if (showCreateForm) {
