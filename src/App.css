@@ -33,6 +33,7 @@ body {
   color: var(--text-color);
   min-height: 100vh;
   transition: background 0.3s ease, color 0.3s ease;
+  overscroll-behavior: none; /* prevent viewport bounce */
 }
 
 .app-container {
@@ -47,6 +48,7 @@ body {
   background: transparent;
   overflow-y: auto;
   position: relative;
+  overscroll-behavior: contain; /* only have scroll effects to this pane */
 }
 
 @media (max-width: 768px) {

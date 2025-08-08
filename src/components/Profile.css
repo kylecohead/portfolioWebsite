@@ -9,6 +9,8 @@
   box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
   color: white;
   transition: background 0.3s ease;
+  -webkit-overflow-scrolling: touch; /* smooth on iOS */
+  overscroll-behavior: contain; /* stop scroll (bounce) */
 }
 
 .profile-header {
