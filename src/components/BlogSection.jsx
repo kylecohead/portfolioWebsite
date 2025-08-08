@@ -10,6 +10,7 @@ function BlogSection() {
   const [blogPosts, setBlogPosts] = useState([]);
   const [currentView, setCurrentView] = useState('list'); // 'list', 'create', 'edit'
   const [editingPost, setEditingPost] = useState(null);
+  const [searchQuery, setSearchQuery] = useState('');
 
   // Load blog posts
   useEffect(() => {
@@ -61,6 +62,17 @@ function BlogSection() {
     }
   };
 
+  // Simple filter helper
+  const getFilteredPosts = () => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return blogPosts;
+    return blogPosts.filter(p => {
+      const tags = Array.isArray(p.tags) ? p.tags.join(' ') : '';
+      const haystack = `${p.title || ''} ${p.excerpt || ''} ${p.content || ''} ${tags}`.toLowerCase();
+      return haystack.includes(q);
+    });
+  };
+
   // Navigation
   const goToCreateView = () => setCurrentView('create');
   const goToListView = () => {
@@ -89,7 +101,8 @@ function BlogSection() {
         );
 
       case 'list':
-      default:
+      default: {
+        const filteredPosts = getFilteredPosts();
         return (
           <>
             {/* Header */}
@@ -108,6 +121,8 @@ function BlogSection() {
                   className="search-input"
                   type="text"
                   placeholder="Search blog posts..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
                 />
               </div>
             </div>
@@ -118,8 +133,12 @@ function BlogSection() {
                 <div className="no-posts-message">
                   <p>No blog posts yet. Create your first post!</p>
                 </div>
+              ) : filteredPosts.length === 0 ? (
+                <div className="no-match-message">
+                  <p>No blog posts match your search.</p>
+                </div>
               ) : (
-                blogPosts.map(post => (
+                filteredPosts.map(post => (
                   <BlogPost
                     key={post.id}
                     post={post}
@@ -131,6 +150,7 @@ function BlogSection() {
             </div>
           </>
         );
+      }
     }
   };
 
