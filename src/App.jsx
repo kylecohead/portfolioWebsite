@@ -12,11 +12,7 @@ function App() {
   const [activeSection, setActiveSection] = useState('blog')
 
   useEffect(() => {
-    if (darkMode) {
-      document.body.classList.add('dark-mode')
-    } else {
-      document.body.classList.remove('dark-mode')
-    }
+    document.body.classList.toggle('dark-mode', darkMode)
   }, [darkMode])
 
   const renderContent = () => {
@@ -45,9 +41,7 @@ function App() {
       <Profile />
       
       <div className="main-content">
-        <div className="content-area">
-          {renderContent()}
-        </div>
+        {renderContent()}
       </div>
     </div>
   )

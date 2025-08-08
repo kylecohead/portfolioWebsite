@@ -1,8 +1,6 @@
-// BlogPost.jsx - Individual blog post display component
 import './BlogPost.css';
 
 function BlogPost({ post, onDelete, onEdit }) {
-  // If no other blog posts, show my initial blog post
   if (!post) {
     return (
       <article className="blog-post">
@@ -41,41 +39,22 @@ function BlogPost({ post, onDelete, onEdit }) {
     );
   }
 
-  // Handles post deletion
-  const handleDelete = () => {
-    if (onDelete) {
-      onDelete(post.id); // Call the delete function passed from parent
-    }
-  };
+  const handleDelete = () => onDelete && onDelete(post.id);
+  const handleEdit = () => onEdit && onEdit(post);
 
-  // Handles post editing
-  const handleEdit = () => {
-    if (onEdit) {
-      onEdit(post); // Call the edit function and pass post data
-    }
-  };
-
-  // Formats content with line breaks (Reference: Claude - for help on how to do this)
-  const formatContent = (content) => {
-    // Split content using line breaks and create paragraphs 
-    return content.split('\n').map((paragraph, index) => {
-      if (paragraph.trim()) {
-        return <p key={index}>{paragraph}</p>;
-      }
-      return null;
-    }).filter(Boolean); // Remove null values
-  };
+  const formatContent = (content) =>
+    content
+      .split('\n')
+      .map((p, i) => (p.trim() ? <p key={i}>{p}</p> : null))
+      .filter(Boolean);
 
   return (
     <article className="blog-post">
-      {/* Header with title and date posted */}
       <div className="blog-post-header">
         <h2 className="blog-post-title">{post.title}</h2>
         <div className="blog-post-meta">
           <span className="blog-post-date">{post.date}</span>
-          {/* Action buttons container */}
           <div className="post-actions">
-            {/* Show edit button if onEdit function is provided */}
             {onEdit && (
               <button 
                 onClick={handleEdit}
@@ -86,7 +65,6 @@ function BlogPost({ post, onDelete, onEdit }) {
                 Edit
               </button>
             )}
-            {/* Show delete button if onDelete function is provided */}
             {onDelete && (
               <button 
                 onClick={handleDelete}
@@ -101,14 +79,12 @@ function BlogPost({ post, onDelete, onEdit }) {
         </div>
       </div>
 
-      {/* Excerpt */}
       {post.excerpt && (
         <div className="blog-post-excerpt">
           <p>{post.excerpt}</p>
         </div>
       )}
 
-      {/* Uploaded media (images) */}
       {post.images && post.images.length > 0 && (
         <div className="blog-post-images">
           {post.images.map((image, index) => (
@@ -117,7 +93,7 @@ function BlogPost({ post, onDelete, onEdit }) {
                 src={image.url} 
                 alt={image.name || `Image ${index + 1}`}
                 className="blog-image"
-                loading="lazy" // Lazy load images for better performance (Claude)
+                loading="lazy"
               />
               {image.name && (
                 <p className="image-caption">{image.name}</p>
@@ -127,14 +103,12 @@ function BlogPost({ post, onDelete, onEdit }) {
         </div>
       )}
 
-      {/* Content */}
       <div className="blog-post-content">
         <div>
           {formatContent(post.content)}
         </div>
       </div>
 
-      {/* Tags */}
       {post.tags && post.tags.length > 0 && (
         <div className="blog-post-tags">
           {post.tags.map((tag, index) => (

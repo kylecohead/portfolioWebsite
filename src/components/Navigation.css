@@ -41,6 +41,7 @@
   font-size: 14px;
   font-weight: 500;
   transition: all 0.3s ease;
+  border-radius: 6px; 
 }
 
 .nav-item:hover {

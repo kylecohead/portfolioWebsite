@@ -37,7 +37,7 @@
 }
 
 .blog-post-meta {
-  /* Container for date*/
+  /* Date */
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -45,7 +45,7 @@
   gap: 10px;
 }
 
-/* container for edit and delete post buttons */
+/* Edit and delete post buttons */
 .post-actions {
   display: flex;
   gap: 8px;

@@ -1,5 +1,6 @@
 .blog-section {
   margin-bottom: 40px;
+  width: 100%;
 }
 
 .blog-section-header {
@@ -31,6 +32,10 @@
 }
 
 /* Loading and no posts messages */
+.blog-section-content {
+  min-height: 200px;
+}
+
 .loading-message,
 .no-posts-message {
   text-align: center;
