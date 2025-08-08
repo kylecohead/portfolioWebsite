@@ -50,7 +50,7 @@ function BlogSection() {
     try {
       const updatedPost = updateBlogPost(editingPost.id, postData);
       if (updatedPost) {
-        setBlogPosts(blogPosts.map(post => 
+        setBlogPosts(blogPosts.map(post =>
           post.id === editingPost.id ? updatedPost : post
         ));
         setCurrentView('list');
@@ -73,21 +73,21 @@ function BlogSection() {
     switch (currentView) {
       case 'create':
         return (
-          <BlogPostForm 
+          <BlogPostForm
             onSubmit={handleCreatePost}
             onCancel={goToListView}
           />
         );
-      
+
       case 'edit':
         return (
-          <BlogPostForm 
+          <BlogPostForm
             onSubmit={handleUpdatePost}
             onCancel={goToListView}
             initialData={editingPost}
           />
         );
-      
+
       case 'list':
       default:
         return (
@@ -96,16 +96,22 @@ function BlogSection() {
             <div className="blog-section-header">
               <h1 className="blog-section-title">GIT Bisect</h1>
               <p className="blog-section-subtitle">Welcome to my blog, it's a Web Dev project coded by me!</p>
-              
-              <button 
-                onClick={goToCreateView}
-                className="create-post-btn"
-                aria-label="Create a new blog post"
-              >
-                + Create New Post
-              </button>
+              <div className="blog-section-actions">
+                <button
+                  onClick={goToCreateView}
+                  className="create-post-btn"
+                  aria-label="Create a new blog post"
+                >
+                  + Create New Post
+                </button>
+                <input
+                  className="search-input"
+                  type="text"
+                  placeholder="Search blog posts..."
+                />
+              </div>
             </div>
-            
+
             {/* Content */}
             <div className="blog-section-content">
               {blogPosts.length === 0 ? (
@@ -114,7 +120,7 @@ function BlogSection() {
                 </div>
               ) : (
                 blogPosts.map(post => (
-                  <BlogPost 
+                  <BlogPost
                     key={post.id}
                     post={post}
                     onDelete={handleDeletePost}
