@@ -1,4 +1,105 @@
-.education-section h2 {
+.education-section {
+  position: relative;
+}
+
+.edu-timeline {
+  position: relative;
+  padding-left: 72px; /* space for line */
+}
+
+/* Vertical line */
+.edu-line {
+  position: absolute;
+  left: 28px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--border-color);
+  opacity: 0.6;
+}
+
+/* Each timeline item */
+.edu-item {
+  position: relative;
+  margin: 28px 0 36px;
+  opacity: 0;                /* start hidden */
+  transform: translateY(16px);
+  transition: opacity 500ms ease, transform 600ms ease;
+}
+
+/* Show item when in view */
+.edu-item.in-view {
+  opacity: 1;
+  transform: none;
+}
+
+/* Card content */
+.edu-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 22px 24px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  transition: transform 250ms ease, box-shadow 250ms ease;
+}
+
+.edu-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 26px rgba(0,0,0,0.12);
+}
+
+.edu-card-head {
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 10px;
+}
+
+.edu-year {
+  display: inline-block;
+  font-weight: 600;
+  font-size: 0.9rem;
   color: var(--text-color);
-  margin-bottom: 20px;
+  background: rgba(0,0,0,0.04);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+}
+
+.edu-title {
+  margin: 10px 0 2px 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  background: linear-gradient(125deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.edu-institution {
+  margin: 0;
+  color: var(--text-color);
+  opacity: 0.9;
+}
+
+.edu-points {
+  margin: 12px 0 0 0;
+  padding-left: 18px;
+  color: var(--text-color);
+}
+
+.edu-points li {
+  margin: 6px 0;
+}
+
+/* Responsiveness*/
+@media (max-width: 640px) {
+  .edu-timeline { padding-left: 48px; }
+  .edu-line { left: 22px; }
+  .edu-marker { left: 14px; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .edu-item { transition: none; transform: none; opacity: 1; }
+  .edu-card { transition: none; }
 }
