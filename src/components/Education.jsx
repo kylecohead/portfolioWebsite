@@ -3,23 +3,22 @@ import './Education.css'
 
 function Education() {
   const entries = [
-    
-    
     {
-      year: '2017-2021',
-      title: 'Matriculation',
-      institution: 'St Stithians Boys College',
-      points: [
-        'Matric Aggregate: Distinction',
+      year: '2012-2021',
+      title: 'Schooling',
+      institution: 'St Stithians Boys Prep/College',
+      points: ['Matric Aggregate: Distinction'],
+      links: [
+        { label: 'Matric Transcript', url: '/Kyle-Cohead-Matric-Transcript.pdf' },
       ],
     },
     {
       year: '2022',
       title: 'BSc Data Analytics',
       institution: 'Long Island University',
-      points: [
-        '1st Year: Cum Laude Distinction',
-        'Deregistered',
+      points: ['1st Year: Cum Laude Distinction', 'Deregistered'],
+      links: [
+        { label: 'LIU Transcript', url: 'Kyle-Cohead-LIU-Transcript.pdf' }, // Need to add this
       ],
     },
     {
@@ -31,6 +30,11 @@ function Education() {
         '2nd Year: Cum Laude Distinction',
         '3rd Year: In progress',
         'Honours: TBC',
+      ],
+      links: [
+        { label: '1st Year Transcript', url: '/Kyle-Cohead-SU-Year-1-Transcript.pdf' },
+        { label: '2nd Year Transcript', url: '/Kyle-Cohead-SU-Year-2-Transcript.pdf' }, // Need to add this
+        { label: '3rd Year Transcript', url: '/Kyle-Cohead-SU-Semester-5-Transcript.pdf' },
       ],
     },
   ]
@@ -90,6 +94,15 @@ function Education() {
                   <li key={idx}>{p}</li>
                 ))}
               </ul>
+              {e.links?.length > 0 && (
+                <div className="edu-cta">
+                  {e.links.map((l, idx) => (
+                    <a key={idx} className="edu-file-btn" href={l.url} target="_blank" rel="noopener noreferrer">
+                      {l.label}
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
           </article>
         ))}
