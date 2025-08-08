@@ -2,50 +2,61 @@
   position: relative;
 }
 
+/* Scroll-snap timeline */
 .edu-timeline {
   position: relative;
-  padding-left: 72px; /* space for line */
+  padding-left: 20px; 
+  height: 80vh; /* visible viewport for snapping */
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
 }
 
-/* Vertical line */
+.edu-timeline::-webkit-scrollbar { width: 0; height: 0; display: none; }
+
+/* Progress line centered within container */
 .edu-line {
-  position: absolute;
-  left: 28px;
-  top: 6px;
-  bottom: 6px;
-  width: 2px;
+  position: sticky;
+  left: 0px;
+  top: 5vh; 
+  height: 70vh;            
+  width: 4px;
   background: var(--border-color);
-  opacity: 0.6;
+  opacity: 0.8;
+  border-radius: 999px;
+  overflow: hidden;
 }
 
-/* Each timeline item */
+.edu-line::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0;
+  width: 100%;
+  height: var(--progress, 0%);
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  border-radius: 999px;
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+/* Each item fills the viewport portion and snaps to center */
 .edu-item {
   position: relative;
-  margin: 28px 0 36px;
-  opacity: 0;                /* start hidden */
-  transform: translateY(16px);
-  transition: opacity 500ms ease, transform 600ms ease;
+  min-height: 80vh;          
+  display: grid;
+  align-content: center;
+  scroll-snap-align: center;
+  padding: 24px 24px;
+  margin: 0;     
+  transition: 0.5s ease;          
 }
 
-/* Show item when in view */
-.edu-item.in-view {
-  opacity: 1;
-  transform: none;
-}
-
-/* Card content */
+/* Card visuals */
 .edu-card {
   background: var(--card-bg);
   border: 1px solid var(--border-color);
   border-radius: 16px;
-  padding: 22px 24px;
+  padding: 22px 22px;
   box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-  transition: transform 250ms ease, box-shadow 250ms ease;
-}
-
-.edu-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 26px rgba(0,0,0,0.12);
 }
 
 .edu-card-head {
@@ -87,19 +98,14 @@
   color: var(--text-color);
 }
 
-.edu-points li {
-  margin: 6px 0;
-}
-
-/* Responsiveness*/
+/* Mobile */
 @media (max-width: 640px) {
-  .edu-timeline { padding-left: 48px; }
-  .edu-line { left: 22px; }
-  .edu-marker { left: 14px; }
+  .edu-timeline { height: 75vh; padding-left: 56px; }
+  .edu-item { min-height: 75vh; }
+  .edu-line { left: 22px; top: 12.5vh; height: 50vh; }
 }
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .edu-item { transition: none; transform: none; opacity: 1; }
-  .edu-card { transition: none; }
+  .edu-timeline { scroll-snap-type: none; }
 }
