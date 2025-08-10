@@ -7,7 +7,7 @@ function Education() {
       year: '2012-2021',
       title: 'Schooling',
       institution: 'St Stithians Boys Prep/College',
-      points: ['Matric Aggregate: Distinction'],
+      blurb: 'Completed primary and secondary education at St Stithians Boys Prep and St Stithians Boys College, respectively, graduating matric with distinction.',
       links: [
         { label: 'Matric Transcript', url: '/Kyle-Cohead-Matric-Transcript.pdf' },
       ],
@@ -16,25 +16,18 @@ function Education() {
       year: '2022',
       title: 'BSc Data Analytics',
       institution: 'Long Island University',
-      points: ['1st Year: Cum Laude Distinction', 'Deregistered'],
+      blurb: "Successfully completed my first semester at Long Island University, earning Dean's List recognition with a perfect 4.0 GPA, before deciding to continue my studies elsewhere.",
       links: [
-        { label: 'LIU Transcript', url: 'Kyle-Cohead-LIU-Transcript.pdf' }, // Need to add this
+        { label: 'LIU Transcript', url: 'Kyle-Cohead-LIU-Transcript.pdf' },
       ],
     },
     {
       year: '2023 - 2026',
       title: 'BEng E&E (Data Engineering)',
       institution: 'Stellenbosch University',
-      points: [
-        '1st Year: Cum Laude Distinction',
-        '2nd Year: Cum Laude Distinction',
-        '3rd Year: In progress',
-        'Honours: TBC',
-      ],
+      blurb: 'Currently pursuing a BEng in Electrical & Electronic Engineering (Data Engineering stream). Achieved Cum Laude distinctions in both first and second year; third year in progress with Honours to follow.',
       links: [
-        { label: '1st Year Transcript', url: '/Kyle-Cohead-SU-Year-1-Transcript.pdf' },
-        { label: '2nd Year Transcript', url: '/Kyle-Cohead-SU-Year-2-Transcript.pdf' }, // Need to add this
-        { label: '3rd Year Transcript', url: '/Kyle-Cohead-SU-Semester-5-Transcript.pdf' },
+        { label: 'SU Transcript', url: '/Kyle-Cohead-SU-Transcript(Sem1To5).pdf' },
       ],
     },
   ]
@@ -76,36 +69,43 @@ function Education() {
     }
   }, [])
 
+  const variants = ['float-left','float-right','float-up','float-down','float-scale','float-tilt']
   return (
     <section className="education-section" style={{ ['--progress']: `${progress}%` }}>
-      <h2>Education</h2>
+      <header className="edu-hero">
+        <h2 className="edu-hero-title">
+          <span className="edu-hero-outline" aria-hidden="true">Education</span>
+          <span className="edu-hero-fill">Education</span>
+        </h2>
+        <p className="edu-hero-tag">A journey of consistent growth, curiosity, and academic distinction.</p>
+        <div className="edu-hero-divider" />
+      </header>
       <div className="edu-timeline" ref={timelineRef}>
         <div className="edu-line" />
-        {entries.map((e, i) => (
-          <article key={i} className="edu-item" data-idx={i}>
-            <div className="edu-card">
-              <div className="edu-card-head">
-                <span className="edu-year">{e.year}</span>
-                <h3 className="edu-title">{e.title}</h3>
-                <p className="edu-institution">{e.institution}</p>
-              </div>
-              <ul className="edu-points">
-                {e.points.map((p, idx) => (
-                  <li key={idx}>{p}</li>
-                ))}
-              </ul>
-              {e.links?.length > 0 && (
-                <div className="edu-cta">
-                  {e.links.map((l, idx) => (
-                    <a key={idx} className="edu-file-btn" href={l.url} target="_blank" rel="noopener noreferrer">
-                      {l.label}
-                    </a>
-                  ))}
+        {entries.map((e, i) => {
+          const variant = variants[i % variants.length]
+          return (
+            <article key={i} className="edu-item" data-idx={i}>
+              <div className={`edu-card edu-float ${variant}`}>
+                <div className="edu-card-head">
+                  <span className="edu-year">{e.year}</span>
+                  <h3 className="edu-title">{e.title}</h3>
+                  <p className="edu-institution">{e.institution}</p>
                 </div>
-              )}
-            </div>
-          </article>
-        ))}
+                <p className="edu-blurb">{e.blurb}</p>
+                {e.links?.length > 0 && (
+                  <div className="edu-cta">
+                    {e.links.map((l, idx) => (
+                      <a key={idx} className="edu-file-btn" href={l.url} target="_blank" rel="noopener noreferrer">
+                        {l.label}
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </article>
+          )
+        })}
       </div>
     </section>
   )

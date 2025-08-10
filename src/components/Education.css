@@ -6,7 +6,7 @@
 .edu-timeline {
   position: relative;
   padding-left: 20px; 
-  height: 80vh; /* visible viewport for snapping */
+  height: 75vh; 
   overflow-y: auto;
   scroll-snap-type: y mandatory;
 }
@@ -17,8 +17,8 @@
 .edu-line {
   position: sticky;
   left: 0px;
-  top: 5vh; 
-  height: 70vh;            
+  top: 6vh; 
+  height: 55vh;            
   width: 4px;
   background: var(--border-color);
   opacity: 0.8;
@@ -41,7 +41,7 @@
 /* Each item fills the viewport portion and snaps to center */
 .edu-item {
   position: relative;
-  min-height: 80vh;          
+  min-height: 75vh;          
   display: grid;
   align-content: center;
   scroll-snap-align: center;
@@ -57,6 +57,7 @@
   border-radius: 16px;
   padding: 22px 22px;
   box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  margin-top: -180px; /* lift card upward slightly */
 }
 
 .edu-card-head {
@@ -113,14 +114,42 @@
 }
 .edu-file-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,0.18); }
 
-/* Mobile */
-@media (max-width: 640px) {
-  .edu-timeline { height: 75vh; padding-left: 56px; }
-  .edu-item { min-height: 75vh; }
-  .edu-line { left: 22px; top: 12.5vh; height: 50vh; }
+/* Hero header style */
+.edu-hero { margin-bottom: 16px; padding: 20px 0 4px; }
+.edu-hero-title { position: relative; font-size: clamp(2.8rem, 7vw, 5rem); line-height: 0.9; font-weight: 800; letter-spacing: -2px; margin: 0 0 18px; }
+.edu-hero-outline { position: absolute; inset: 0; color: transparent; opacity: 0.3; filter: blur(2px); }
+.edu-hero-fill { background: linear-gradient(120deg, var(--primary-color) 0%, var(--secondary-color) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; display: inline-block; animation: eduFadeIn 1s ease; }
+.edu-hero-tag { max-width: 720px; font-size: 1.05rem; line-height: 1.5; color: var(--text-color); opacity: 0.85; margin: 0 0 28px; }
+.edu-hero-divider { height: 4px; width: 55vh; border-radius: 999px; background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); box-shadow: 0 4px 14px rgba(0,0,0,0.15); }
+@keyframes eduFadeIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+/* Blurb styling */
+.edu-blurb { margin: 12px 0 0; line-height: 1.6; font-size: 0.95rem; color: var(--text-color); }
+
+/* Float-in animation */
+.edu-card.edu-float { opacity: 0; animation: eduFloatIn 0.9s cubic-bezier(.22,.8,.32,1) forwards; }
+.edu-card.float-left { --dx:-40px; --dy:0; }
+.edu-card.float-right { --dx:40px; --dy:0; }
+.edu-card.float-up { --dx:0; --dy:40px; }
+.edu-card.float-down { --dx:0; --dy:-40px; }
+.edu-card.float-scale { --dx:0; --dy:0; --s:.85; }
+.edu-card.float-tilt { --dx:-30px; --dy:30px; --r:6deg; }
+.edu-hero-tag { opacity: 0; transform: translateY(26px); animation: heroSubIn .8s cubic-bezier(.22,.8,.32,1) forwards; }
+.edu-hero-divider { opacity:0; transform: translateX(60px) scaleX(0); transform-origin: right center; animation: heroDividerIn .9s cubic-bezier(.22,.8,.32,1) forwards; }
+
+.edu-hero-tag { animation-delay: .15s; }
+.edu-hero-divider { animation-delay: .32s; }
+
+@keyframes eduFloatIn {
+  from { opacity:0; transform: translate(var(--dx,0), var(--dy,0)) scale(var(--s,1)) rotate(var(--r,0deg)); filter: blur(4px); }
+  to { opacity:1; transform: translate(0,0) scale(1) rotate(0); filter: blur(0); }
 }
 
-/* Reduced motion */
+@keyframes heroSubIn { from { opacity:0; transform: translateY(26px) scale(.98); filter: blur(3px);} to { opacity:1; transform: translateY(0) scale(1); filter: blur(0);} }
+@keyframes heroDividerIn { from { opacity:0; transform: translateX(60px) scaleX(0); filter: blur(4px);} to { opacity:1; transform: translateX(0) scaleX(1); filter: blur(0);} }
+
 @media (prefers-reduced-motion: reduce) {
   .edu-timeline { scroll-snap-type: none; }
+  .edu-card.edu-float { animation:none; opacity:1; transform:none; filter:none; }
+  .edu-hero-tag, .edu-hero-divider { animation:none; opacity:1; transform:none; filter:none; }
 }
