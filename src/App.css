@@ -51,6 +51,16 @@ body {
   overscroll-behavior: contain; /* only have scroll effects to this pane */
 }
 
+/* When education section active, lock outer scrolling so only timeline scrolls */
+.main-content.lock-scroll {
+  overflow: hidden; 
+}
+
+/* Prevent body scroll jump when locked */
+body.education-locked {
+  overflow: hidden;
+}
+
 @media (max-width: 768px) {
   .app-container {
     flex-direction: column;

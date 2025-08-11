@@ -15,6 +15,14 @@ function App() {
     document.body.classList.toggle('dark-mode', darkMode)
   }, [darkMode])
 
+  useEffect(() => {
+    if (activeSection === 'education') {
+      document.body.classList.add('education-locked')
+    } else {
+      document.body.classList.remove('education-locked')
+    }
+  }, [activeSection])
+
   const renderContent = () => {
     switch(activeSection) {
       case 'education':
@@ -40,7 +48,7 @@ function App() {
       
       <Profile />
       
-      <div className="main-content">
+  <div className={`main-content ${activeSection==='education' ? 'lock-scroll' : ''}`}>
         {renderContent()}
       </div>
     </div>
