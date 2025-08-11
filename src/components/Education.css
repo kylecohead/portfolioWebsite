@@ -131,8 +131,8 @@
 
 /* Header style */
 .edu-hero {
-  margin-bottom: 16px;
-  padding: 20px 0 4px;
+  margin: -14px 0 12px; /* pull up */
+  padding: 4px 0 0; 
 }
 
 .edu-hero-title {
@@ -162,7 +162,7 @@
 }
 
 .edu-hero-tag {
-  max-width: 720px;
+  max-width: 100%;
   font-size: 1.05rem;
   line-height: 1.5;
   color: var(--text-color);
@@ -172,7 +172,7 @@
 
 .edu-hero-divider {
   height: 4px;
-  width: 55vh;
+  max-width: 50%;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);

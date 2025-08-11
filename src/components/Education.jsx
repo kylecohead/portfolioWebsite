@@ -36,6 +36,18 @@ function Education() {
   const [activeIndex, setActiveIndex] = useState(0)
   const [progress, setProgress] = useState(0)
 
+  // reset scroll positions when education page mounts
+  useEffect(() => {
+    // Use rAF to ensure DOM is painted before adjusting scroll
+    requestAnimationFrame(() => {
+      try { window.scrollTo({ top: 0, left: 0, behavior: 'auto' }) } catch {}
+      const el = timelineRef.current
+      if (el) {
+        try { el.scrollTo({ top: 0, left: 0, behavior: 'auto' }) } catch { el.scrollTop = 0 }
+      }
+    })
+  }, [])
+
   useEffect(() => {
     const container = timelineRef.current
     if (!container) return
