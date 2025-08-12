@@ -4,6 +4,7 @@ import { useMemo } from 'react'
 const demoExperiences = [
   {
     company: 'Johannesburg Stock Exchange (JSE)',
+    logo: '/public/jse-logo.png',
     role: 'Job Shadowing',
     period: 'Nov 2024',
     bullets: [
@@ -14,6 +15,7 @@ const demoExperiences = [
   },
   {
     company: 'Discovery Health',
+    logo: '/public/discovery-logo.png',
     role: 'Internship',
     period: 'July 2023',
     bullets: [
@@ -24,6 +26,7 @@ const demoExperiences = [
   },
   {
     company: 'Sable International',
+    logo: '/public/sable-logo.png',
     role: 'Internship',
     period: 'Feb – Apr 2022',
     bullets: [
@@ -35,6 +38,7 @@ const demoExperiences = [
   },
   {
     company: 'The Wine Glass',
+    logo: '/public/wineglass-logo.png',
     role: 'Barman',
     period: 'Jan – Mar 2024',
     bullets: [
@@ -44,6 +48,7 @@ const demoExperiences = [
   },
   {
     company: 'Easy As Pi',
+    logo: '/public/easyaspi-logo.png',
     role: 'Tutor',
     period: 'Jan 2024 – Present ',
     bullets: [
@@ -54,6 +59,7 @@ const demoExperiences = [
   },
   {
     company: 'Greenwoods Summer Camp',
+    logo: '/public/greenwoods-logo.png',
     role: 'Water-Skiing Instructor',
     period: 'Jun – Aug 2022 ',
     bullets: [
@@ -64,6 +70,7 @@ const demoExperiences = [
   },
   {
     company: 'St Stithians Boys College',
+    logo: '/public/ststithians-logo.png',
     role: 'Water Polo coach',
     period: 'Jan – Mar 2022',
     bullets: [
@@ -89,7 +96,13 @@ function Experience() {
         {items.map((e, i) => (
           <article key={i} className="exp-widget" style={{ ['--i']: i }}>
             <div className="exp-widget-header">
-              <div className="exp-logo" aria-hidden="true">{e.company.split(' ').map(w => w[0]).join('').slice(0,3)}</div>
+              <div className="exp-logo" aria-hidden="true">
+                {e.logo ? (
+                  <img src={e.logo} alt={e.company + ' logo'} className="exp-logo-img" />
+                ) : (
+                  e.company.split(' ').map(w => w[0]).join('').slice(0,3)
+                )}
+              </div>
               <div className="exp-headings">
                 <h3 className="exp-role">{e.role}</h3>
                 <p className="exp-company">{e.company}</p>
