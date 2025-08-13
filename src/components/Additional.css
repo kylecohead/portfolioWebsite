@@ -1,5 +1,189 @@
-.additional-section h2 {
-  color: var(--text-color);
-  margin-bottom: 20px;
+/* Additional Section */
+.additional-section { position: relative; }
+
+/* Top headings bar */
+.add-topbar {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
 }
 
+.add-topbar .edu-hero-title {
+  margin: 0;
+  cursor: pointer;
+  user-select: none;
+  transition: font-size .25s ease;
+  line-height: 1.1;
+  font-size: clamp(1.6rem, 4vw, 4rem); /* responsive sizing */
+  white-space: nowrap; /* prevent wrapping within a single heading */
+}
+
+.add-topbar .edu-hero-fill {
+  transition: opacity .25s ease, filter .25s ease;
+}
+
+.add-topbar .edu-hero-title.active .edu-hero-fill {
+  opacity: 1;
+  filter: none;
+}
+
+.add-topbar .edu-hero-title.inactive .edu-hero-fill {
+  opacity: .45;
+  filter: grayscale(20%);
+}
+
+.add-topbar .edu-hero-title.inactive { font-size: clamp(1.4rem, 2vw, 2.5rem); }
+
+.add-topbar .edu-hero-title.active {
+  margin-bottom: 6px;
+}
+
+.add-topbar .edu-hero-title .edu-hero-fill,
+.add-topbar .edu-hero-title .edu-hero-outline {
+  display: block;
+  line-height: inherit;
+  white-space: nowrap;
+}
+
+.add-content { min-height: 200px; }
+
+/* Float-in animations */
+.add-float {
+  opacity: 0;
+  animation: eduFloatIn 0.9s cubic-bezier(.22, .8, .32, 1) forwards;
+}
+.add-float.float-left { --dx: -40px; --dy: 0; }
+.add-float.float-right { --dx: 40px; --dy: 0; }
+.add-float.float-up { --dx: 0; --dy: 40px; }
+.add-float.float-down { --dx: 0; --dy: -40px; }
+.add-float.float-scale { --dx: 0; --dy: 0; --s: .85; }
+.add-float.float-tilt { --dx: -30px; --dy: 30px; --r: 6deg; }
+
+.add-float:not(.animate) { animation: none; }
+
+/* Cards & lists */
+.add-grid {
+  column-width: 260px; 
+  column-gap: 18px;
+}
+
+.add-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: inline-block; 
+  width: 100%;
+  margin: 0 0 18px; 
+  break-inside: avoid; /* avoid splitting across columns */
+  -webkit-column-break-inside: avoid;
+  -moz-column-break-inside: avoid;
+  vertical-align: top;
+}
+
+.add-thumb {
+  width: 100%;
+  max-height: 160px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.add-actions {
+  margin-top: 8px;
+}
+
+.add-doc-link {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: linear-gradient(120deg, var(--primary-color), var(--secondary-color));
+  color: #fff;
+  text-decoration: none;
+  font-size: .85rem;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+.add-doc-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  filter: brightness(1.04);
+}
+
+.add-doc-link:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.6), 0 0 0 5px rgba(0, 0, 0, 0.25);
+}
+
+.add-card h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  background: linear-gradient(120deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.add-card p {
+  margin: 0;
+  color: var(--text-color);
+  opacity: .9;
+  font-size: .9rem;
+  line-height: 1.4;
+}
+
+.add-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.add-list li {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.add-list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.add-list-thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.add-list-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.add-list-title {
+  font-weight: 600;
+  margin: 0;
+}
+
+.add-list-blurb {
+  font-size: .9rem;
+  opacity: .85;
+}
+
+@media (max-width: 860px) {
+  .add-topbar { gap: 12px; }
+
+  /* On small screens, column-width ensures a single column naturally */
+}
