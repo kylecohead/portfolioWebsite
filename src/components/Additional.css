@@ -22,16 +22,32 @@
 
 .add-topbar .edu-hero-fill {
   transition: opacity .25s ease, filter .25s ease;
+  opacity: 0;                 /* start hidden to avoid flash */
+  transform: translateY(12px);
+  filter: grayscale(20%) blur(2px);
+  will-change: opacity, transform, filter;
 }
 
 .add-topbar .edu-hero-title.active .edu-hero-fill {
   opacity: 1;
   filter: none;
+  animation: addTabInActive .7s cubic-bezier(.22, .8, .32, 1) forwards;
 }
 
 .add-topbar .edu-hero-title.inactive .edu-hero-fill {
   opacity: .45;
   filter: grayscale(20%);
+  animation: addTabInInactive 1s cubic-bezier(.22, .8, .32, 1) forwards;
+}
+
+@keyframes addTabInActive {
+  from { opacity: 0; transform: translateY(12px); filter: grayscale(20%) blur(2px); }
+  to   { opacity: 1; transform: translateY(0);    filter: none; }
+}
+
+@keyframes addTabInInactive {
+  from { opacity: 0; transform: translateY(12px); filter: grayscale(20%) blur(2px); }
+  to   { opacity: .45; transform: translateY(0);  filter: grayscale(20%) blur(0); }
 }
 
 .add-topbar .edu-hero-title.inactive { font-size: clamp(1.4rem, 2vw, 2.5rem); }
