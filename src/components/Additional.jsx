@@ -12,8 +12,9 @@ function Additional() {
   const projects = [
     {
       title: 'Portfolio Website',
-      image: '',
-      docUrl: '',
+      image: '/web.png',
+      docUrl: '/webDev1.pdf',
+      docLabel: 'Project Spec',
       blurb:
         'This website! A React + Vite SPA which includes log-in and log-out functionality, blog posts, and various information sections.',
     },
@@ -21,6 +22,7 @@ function Additional() {
       title: 'Smart Prepaid Energy Controller',
       image: '/controller.png',
       docUrl: '/controllerFinal.pdf',
+      docLabel: 'Project Report',
       blurb:
         'A system that enables accurate energy monitoring and load regulation with prepaid metering, RFID auth, OLED display, keypad input, and SD backup.',
     },
@@ -29,7 +31,6 @@ function Additional() {
   const awards = [
     'Dean’s List (LIU) 4.0 GPA',
     'Cum Laude (SU) first and second year',
-
   ]
 
   const extracurricular = [
@@ -106,8 +107,10 @@ function Additional() {
                 <h3>{p.title}</h3>
                 <p>{p.blurb}</p>
                 {p.docUrl && (
-                  <div className="add-actions">
-                    <a className="add-doc-link" href={p.docUrl} target="_blank" rel="noopener noreferrer">Project Report</a>
+                    <div className="add-actions">
+                      <a className="add-doc-link" href={p.docUrl} target="_blank" rel="noopener noreferrer">
+                        {p.docLabel ?? p.linkLabel ?? p.buttonText ?? 'Open'}
+                      </a>
                   </div>
                 )}
               </article>
