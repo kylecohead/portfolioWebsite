@@ -91,7 +91,7 @@
 }
 
 .blog-section-title {
-  font-size: 2.5em;
+  font-size: 5em;
   font-weight: 700;
   margin: 0 0 15px 0;
   background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
@@ -99,6 +99,7 @@
   -webkit-text-fill-color: transparent;
   background-clip: text;
   text-shadow: none;
+  margin-bottom: 0px;
 }
 
 .blog-section-subtitle {
