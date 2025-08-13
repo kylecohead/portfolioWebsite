@@ -89,7 +89,8 @@ function Experience() {
           <span className="edu-hero-outline" aria-hidden="true">Experience</span>
           <span className="edu-hero-fill">Experience</span>
         </h2>
-        <p className="edu-hero-tag">A summary of internships, job shadowing, and work experience that I have attained over the last few years.</p>
+        <p className="edu-hero-tag">A summary of internships, job shadowing, and work 
+          experience that I have done over the last few years.</p>
         <div className="edu-hero-divider" />
       </header>
       <div className="exp-grid">
