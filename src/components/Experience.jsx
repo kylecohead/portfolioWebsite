@@ -10,7 +10,8 @@ const demoExperiences = [
     bullets: [
       'Under Alicia Greenwood, Director of JSE Post-Trade Services & CEO of JSE Clear.',
       'Gained insight into how large-scale data is managed, maintained, and integrated at the JSE.',
-      'Shadowed senior data engineers and attended their Database Administration and Data Integration Masterclass.'
+      'Shadowed senior data engineers and attended their Database Administration and Data Integration Masterclass.',
+      'Skills attained include SQL, data visualization, and data warehousing concepts.'
     ]
   },
   {
@@ -21,7 +22,8 @@ const demoExperiences = [
     bullets: [
       'Under Derek Willcocks, CIO of Discovery Limited South Africa.',
       'Produced a heat map relaying all registered users in South Africa.',
-      'Formulated a measurement plan template to break down the organisations audience, objectives, KPI\'s, and measurable metrics.'
+      'Formulated a measurement plan template to break down the organisations audience, objectives, KPI\'s, and measurable metrics.',
+      'Skills attained include data analysis and visualization.'
     ]
   },
   {
@@ -33,7 +35,8 @@ const demoExperiences = [
       'Contacted and conducted meetings with potential clients.',
       'Researched signed student-athlete University options.',
       'Communicated with coaching staff and University administration regarding student-athlete placements.',
-      'Produced and created student-athlete highlight reels and promotional portfolios.'
+      'Produced and created student-athlete highlight reels and promotional portfolios.',
+      'Skills attained include communication, project management, and video editing.'
     ]
   },
   {
@@ -43,7 +46,8 @@ const demoExperiences = [
     period: 'Jan – Mar 2024',
     bullets: [
       'Maintained wine fridge organization and inventory.',
-      'Recommended wine pairings and made cocktails.'
+      'Recommended wine pairings and made cocktails.',
+      'Skills attained include customer service, time management, multitasking, working under pressure, physical stamina, mixology, and product knowledge.'
     ]
   },
   {
@@ -54,7 +58,8 @@ const demoExperiences = [
     bullets: [
       'Tutoring grade 7-12 students in AP Mathematics, Core Mathematics, Physical Science, and Information Technology.',
       'Run new-student assessments to aid in placement with other tutors.',
-      'Conduct student feedback sessions with parents.'
+      'Conduct student feedback sessions with parents.',
+      'Skills attained include communication, empathy, and base STEM subject expertise.'
     ]
   },
   {
@@ -65,7 +70,8 @@ const demoExperiences = [
     bullets: [
       'Instructed campers in slalom-skiing, wake-boarding, knee-boarding, double-skiing, skurfing, and tubing.',
       'Maintained and repaired skiing equipment, and ski-boats.',
-      'Lifeguarded and ensured the safety of campers during water activities.'
+      'Lifeguarded and ensured the safety of campers during water activities.',
+      'Skills attained include leadership, safety awareness, technical skills, and niche sporting ability.'
     ]
   },
   {
@@ -75,7 +81,8 @@ const demoExperiences = [
     period: 'Jan – Mar 2022',
     bullets: [
       'Coached the U15A team.',
-      'Won Gold at Grey Bloemfontein Tournament.'
+      'Won Gold at Grey Bloemfontein Tournament.',
+      'Skills attained include leadership, teamwork, and the ability to design and implement training plans.'
     ]
   }
 ]
@@ -86,8 +93,8 @@ function Experience() {
     <section className="experience-section">
       <header className="edu-hero">
         <h2 className="edu-hero-title">
-          <span className="edu-hero-outline" aria-hidden="true">Experience</span>
-          <span className="edu-hero-fill">Experience</span>
+          <span className="edu-hero-outline" aria-hidden="true">Experience & Skills</span>
+          <span className="edu-hero-fill">Experience & Skills</span>
         </h2>
         <p className="edu-hero-tag">A summary of internships, job shadowing, and work 
           experience that I have done over the last few years.</p>
