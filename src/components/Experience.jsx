@@ -4,7 +4,7 @@ import { useMemo } from 'react'
 const demoExperiences = [
   {
     company: 'Johannesburg Stock Exchange (JSE)',
-    logo: '/public/jse-logo.png',
+    logo: '/JSE-logo.png',
     role: 'Job Shadowing',
     period: 'Nov 2024',
     bullets: [
@@ -15,7 +15,7 @@ const demoExperiences = [
   },
   {
     company: 'Discovery Health',
-    logo: '/public/discovery-logo.png',
+    logo: '/discovery-logo.png',
     role: 'Internship',
     period: 'July 2023',
     bullets: [
@@ -26,7 +26,7 @@ const demoExperiences = [
   },
   {
     company: 'Sable International',
-    logo: '/public/sable-logo.png',
+    logo: '/sable-logo.png',
     role: 'Internship',
     period: 'Feb – Apr 2022',
     bullets: [
@@ -38,7 +38,7 @@ const demoExperiences = [
   },
   {
     company: 'The Wine Glass',
-    logo: '/public/wineglass-logo.png',
+    logo: '/wineglass-logo.png',
     role: 'Barman',
     period: 'Jan – Mar 2024',
     bullets: [
@@ -48,7 +48,7 @@ const demoExperiences = [
   },
   {
     company: 'Easy As Pi',
-    logo: '/public/easyaspi-logo.png',
+    logo: '/easyaspi-logo.png',
     role: 'Tutor',
     period: 'Jan 2024 – Present ',
     bullets: [
@@ -59,7 +59,7 @@ const demoExperiences = [
   },
   {
     company: 'Greenwoods Summer Camp',
-    logo: '/public/greenwoods-logo.png',
+    logo: '/greenwoods-logo.png',
     role: 'Water-Skiing Instructor',
     period: 'Jun – Aug 2022 ',
     bullets: [
@@ -70,7 +70,7 @@ const demoExperiences = [
   },
   {
     company: 'St Stithians Boys College',
-    logo: '/public/ststithians-logo.png',
+    logo: '/ststithians-logo.png',
     role: 'Water Polo coach',
     period: 'Jan – Mar 2022',
     bullets: [
