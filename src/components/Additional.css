@@ -143,7 +143,7 @@
 
 .add-card h3 {
   margin: 0 0 6px;
-  font-size: 1.05rem;
+  font-size: 1.45rem;
   font-weight: 600;
   line-height: 1.25;
   background: linear-gradient(120deg, var(--primary-color), var(--secondary-color));
@@ -156,7 +156,7 @@
   margin: 0;
   color: var(--text-color);
   opacity: .9;
-  font-size: .8rem; /* slightly smaller like exp points */
+  font-size: .85rem; 
   line-height: 1.35;
 }
 
@@ -173,6 +173,45 @@
   border: 1px solid var(--border-color);
   border-radius: 12px;
   padding: 10px 12px;
+}
+
+/* Row with right-aligned optional document link */
+.add-list-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.add-list-text {
+  flex: 1;
+  min-width: 0;
+  font-size:.85rem;
+}
+
+.add-doc-mini {
+  flex-shrink: 0;
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: linear-gradient(120deg, var(--primary-color), var(--secondary-color));
+  color: #fff;
+  font-size: .85rem;
+  text-decoration: none;
+  line-height: 1.1;
+  white-space: nowrap; /* button resizes to size of text */
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+  text-align: center;
+}
+
+.add-doc-mini:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  filter: brightness(1.05);
+}
+
+.add-doc-mini:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(0,0,0,.35);
 }
 
 .add-list-item {
@@ -201,7 +240,7 @@
 }
 
 .add-list-blurb {
-  font-size: .9rem;
+  font-size: .85rem;
   opacity: .85;
 }
 

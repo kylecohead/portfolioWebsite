@@ -5,7 +5,6 @@ function Additional() {
   const tabs = [
     { key: 'projects', label: 'Projects' },
     { key: 'awards', label: 'Awards' },
-    { key: 'extracurricular', label: 'Extra Curricula' },
     { key: 'certifications', label: 'Certifications' },
   ]
 
@@ -16,7 +15,7 @@ function Additional() {
       docUrl: '/webDev1.pdf',
       docLabel: 'Project Spec',
       blurb:
-        'This website! A React + Vite SPA which includes log-in and log-out functionality, blog posts, and various information sections.',
+        'This website! A React + Vite SPA which includes log-in and log-out functionality, blog posts, and various information sections. Languages used include HTML, JavaScript, and CSS.',
     },
     {
       title: 'Smart Prepaid Energy Controller',
@@ -24,22 +23,50 @@ function Additional() {
       docUrl: '/controllerFinal.pdf',
       docLabel: 'Project Report',
       blurb:
-        'A system that enables accurate energy monitoring and load regulation with prepaid metering, RFID auth, OLED display, keypad input, and SD backup.',
+        'A system that enables accurate energy monitoring, load regulation with prepaid metering, RFID auth, OLED display, keypad input, and SD backup. Languages used include C ARM assembly.',
     },
   ]
 
   const awards = [
-    'Dean’s List (LIU) 4.0 GPA',
-    'Cum Laude (SU) first and second year',
-  ]
-
-  const extracurricular = [
-    'filler'
+    {content: 'Duke of Edinburgh President/’s Award, Bronze Standard, 2019',
+      docUrl: '/duke_of_edinburgh_bronze.pdf', //need to add
+      docLabel: 'Award Certificate',
+    },
+    {content: 'Duke of Edinburgh President/’s Award, Gold Standard, 2020',
+      docUrl: '/duke_of_edinburgh_gold.pdf', //need to add
+      docLabel: 'Award Certificate',
+    },
+    {content: 'Water Polo Colours, St. Stithians Boys College, 2021',
+      docUrl: '/water_polo_colours.pdf', //need to add
+      docLabel: 'Award Certificate',
+    },
+    {content: 'Academic Honours, St. Stithians Boys College, 2021',
+      docUrl: '/academic_honours.pdf', //need to add
+      docLabel: 'Award Certificate',
+    },
+    {content: 'Dean\’s List, Long Island University, 2022',
+      docUrl: '/deans.pdf',
+      docLabel: 'Deans List Letter',
+    },
+    {content: 'Cum Laude in 2023 Academic Year, Stellenbosch University, 2024',
+      docUrl: '/cum_laude_2023.pdf',
+      docLabel: 'Award Certificate', //need to add
+    },
+    {content: 'Cum Laude in 2024 Academic Year, Stellenbosch University, 2025',
+      docUrl: '/cum_laude_2024.pdf',
+      docLabel: 'Award Certificate', //need to add
+    }
   ]
 
   const certifications = [
-    'First Aid & CPR',
-    'filler'
+    {content: 'Lifeguarding with CPR/AED for Professional Rescuers and First Aid (expired)',
+      docUrl: '/redCross.pdf',
+      docLabel: 'CPR/AED Certification',
+    },
+    {content: 'Inland Skippers License',
+      docUrl: '/skippers.pdf', //need to add
+      docLabel: 'Skippers License',
+    }
   ]
 
   const [activeIdx, setActiveIdx] = useState(0)
@@ -119,23 +146,52 @@ function Additional() {
         )}
         {activeIdx === 1 && (
           <ul className="add-list">
-            {awards.map((a, i) => (
-              <li key={i}>{a}</li>
-            ))}
+            {awards.map((a, i) => {
+              const isObj = typeof a === 'object' && a !== null
+              const text = isObj ? (a.content || a.text || a.title || '') : a
+              const docUrl = isObj ? a.docUrl || a.url || a.href : null
+              const label = isObj ? (a.docLabel || a.label || 'Open') : null
+              return (
+                <li key={i} className="add-list-row">
+                  <span className="add-list-text">{text}</span>
+                  {docUrl && (
+                    <a
+                      className="add-doc-mini"
+                      href={docUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {label}
+                    </a>
+                  )}
+                </li>
+              )
+            })}
           </ul>
         )}
         {activeIdx === 2 && (
           <ul className="add-list">
-            {extracurricular.map((e, i) => (
-              <li key={i}>{e}</li>
-            ))}
-          </ul>
-        )}
-        {activeIdx === 3 && (
-          <ul className="add-list">
-            {certifications.map((c, i) => (
-              <li key={i}>{c}</li>
-            ))}
+            {certifications.map((c, i) => {
+              const isObj = typeof c === 'object' && c !== null
+              const text = isObj ? (c.content || c.text || c.title || '') : c
+              const docUrl = isObj ? c.docUrl || c.url || c.href : null
+              const label = isObj ? (c.docLabel || c.label || 'Open') : null
+              return (
+                <li key={i} className="add-list-row">
+                  <span className="add-list-text">{text}</span>
+                  {docUrl && (
+                    <a
+                      className="add-doc-mini"
+                      href={docUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {label}
+                    </a>
+                  )}
+                </li>
+              )
+            })}
           </ul>
         )}
       </main>
