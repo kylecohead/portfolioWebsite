@@ -214,36 +214,6 @@
   box-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(0,0,0,.35);
 }
 
-.add-list-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.add-list-thumb {
-  width: 56px;
-  height: 56px;
-  object-fit: cover;
-  border-radius: 10px;
-  flex-shrink: 0;
-  display: block;
-}
-
-.add-list-body {
-  flex: 1;
-  min-width: 0;
-}
-
-.add-list-title {
-  font-weight: 600;
-  margin: 0;
-}
-
-.add-list-blurb {
-  font-size: .85rem;
-  opacity: .85;
-}
-
 @media (max-width: 860px) {
   .add-topbar { gap: 12px; }
 

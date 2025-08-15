@@ -30,19 +30,23 @@ function Additional() {
   const awards = [
     {content: 'Duke of Edinburgh President/’s Award, Bronze Standard, 2019',
       docUrl: '/duke_of_edinburgh_bronze.pdf', //need to add
-      docLabel: 'Award Certificate',
+      docLabel: 'Bronze Presidents Award Certificate',
+    },
+    {content: 'Selected for U16 South African Water Polo team, 2019',
+      docUrl: '/zaPolo.pdf', //need to add
+      docLabel: 'U16 Water Polo Team Certificate',
     },
     {content: 'Duke of Edinburgh President/’s Award, Gold Standard, 2020',
       docUrl: '/duke_of_edinburgh_gold.pdf', //need to add
-      docLabel: 'Award Certificate',
+      docLabel: 'Gold Presidents Award Certificate',
     },
     {content: 'Water Polo Colours, St. Stithians Boys College, 2021',
       docUrl: '/water_polo_colours.pdf', //need to add
-      docLabel: 'Award Certificate',
+      docLabel: 'Water Polo Colours Certificate',
     },
     {content: 'Academic Honours, St. Stithians Boys College, 2021',
       docUrl: '/academic_honours.pdf', //need to add
-      docLabel: 'Award Certificate',
+      docLabel: 'Academic Honours Certificate',
     },
     {content: 'Dean\’s List, Long Island University, 2022',
       docUrl: '/deans.pdf',
@@ -50,11 +54,11 @@ function Additional() {
     },
     {content: 'Cum Laude in 2023 Academic Year, Stellenbosch University, 2024',
       docUrl: '/cum_laude_2023.pdf',
-      docLabel: 'Award Certificate', //need to add
+      docLabel: '2024 Cum Laude Certificate', //need to add
     },
     {content: 'Cum Laude in 2024 Academic Year, Stellenbosch University, 2025',
       docUrl: '/cum_laude_2024.pdf',
-      docLabel: 'Award Certificate', //need to add
+      docLabel: '2025 Cum Laude Certificate', //need to add
     }
   ]
 
