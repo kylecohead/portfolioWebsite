@@ -1,0 +1,84 @@
+.login-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: clamp(12px, 3vw, 28px);
+}
+
+.login-modal-panel {
+    position: relative;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 22px;
+    padding: clamp(20px, 2.2vw, 32px) clamp(20px, 2.5vw, 34px) 24px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: 0 12px 48px -8px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04);
+    animation: loginPanelIn .5s cubic-bezier(.4, .14, .22, 1);
+    backdrop-filter: blur(10px);
+}
+
+@keyframes loginPanelIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px) scale(.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.login-modal-close {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: none;
+    border: 1px solid transparent;
+    color: var(--text-color);
+    font-size: 1.4rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px 8px;
+    border-radius: 10px;
+    transition: background .25s, color .25s, border-color .25s;
+}
+
+.login-modal-close:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: var(--border-color);
+}
+
+.login-modal-note {
+    margin: 4px 4px 0;
+    font-size: 0.55rem;
+    opacity: .55;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.login-modal-panel .login-form {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    max-width: 100%;
+    backdrop-filter: none;
+}
+
+/* Adjust spacing of form fields when flattened */
+.login-modal-panel .login-form .login-title {
+    text-align: center;
+}
+
+.login-modal-panel .login-form .login-label input {
+    width: 100%;
+}

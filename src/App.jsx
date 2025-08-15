@@ -3,6 +3,8 @@ import './App.css'
 import Profile from './components/Profile'
 import Navigation from './components/Navigation'
 import BlogSection from './components/BlogSection'
+import LoginModal from './components/LoginModal'
+import { useAuth } from './context/AuthContext.jsx'
 import Education from './components/Education'
 import Experience from './components/Experience'
 import Additional from './components/Additional'
@@ -10,6 +12,8 @@ import Additional from './components/Additional'
 function App() {
   const [darkMode, setDarkMode] = useState(false)
   const [activeSection, setActiveSection] = useState('blog')
+  const [loginOpen, setLoginOpen] = useState(false)
+  const { isAuthenticated, logout } = useAuth();
 
   useEffect(() => {
     document.body.classList.toggle('dark-mode', darkMode)
@@ -44,13 +48,17 @@ function App() {
         onSectionChange={setActiveSection}
         darkMode={darkMode}
         onDarkModeToggle={() => setDarkMode(!darkMode)}
+        onLoginClick={() => setLoginOpen(true)}
+        onLogoutClick={logout}
+        isAuthenticated={isAuthenticated}
       />
       
-      <Profile />
+  <Profile />
       
   <div className={`main-content ${activeSection==='education' ? 'lock-scroll' : ''}`}>
         {renderContent()}
       </div>
+      <LoginModal open={loginOpen && !isAuthenticated} onClose={() => setLoginOpen(false)} />
     </div>
   )
 }

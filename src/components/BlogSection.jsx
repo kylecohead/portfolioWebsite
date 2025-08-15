@@ -3,9 +3,11 @@ import { useState, useEffect } from 'react';
 import './BlogSection.css';
 import BlogPost from './BlogPost';
 import BlogPostForm from './BlogPostForm';
+import { useAuth } from '../context/AuthContext';
 import { getAllBlogPosts, addBlogPost, deleteBlogPost, updateBlogPost } from '../data/blogData';
 
 function BlogSection() {
+  const { isAuthenticated } = useAuth();
   // State management
   const [blogPosts, setBlogPosts] = useState([]);
   const [currentView, setCurrentView] = useState('list'); // 'list', 'create', 'edit'
@@ -140,13 +142,17 @@ function BlogSection() {
               <h1 className="blog-section-title">GIT Bisect</h1>
               <p className="blog-section-subtitle">Welcome to my blog, it's a Web Dev project coded by me!</p>
               <div className="blog-section-actions">
-                <button
-                  onClick={goToCreateView}
-                  className="create-post-btn"
-                  aria-label="Create a new blog post"
-                >
-                  + Create New Post
-                </button>
+                {isAuthenticated ? (
+                  <button
+                    onClick={goToCreateView}
+                    className="create-post-btn"
+                    aria-label="Create a new blog post"
+                  >
+                    + Create New Post
+                  </button>
+                ) : (
+                  <span className="login-inline-hint">Login to create posts</span>
+                )}
                 <input
                   className="search-input"
                   type="text"
@@ -209,8 +215,8 @@ function BlogSection() {
                   <BlogPost
                     key={post.id}
                     post={post}
-                    onDelete={handleDeletePost}
-                    onEdit={handleEditPost}
+                    onDelete={isAuthenticated ? handleDeletePost : undefined}
+                    onEdit={isAuthenticated ? handleEditPost : undefined}
                   />
                 ))
               )}

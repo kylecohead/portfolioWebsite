@@ -117,6 +117,23 @@
   transform: translateY(-2px);
 }
 
+.create-post-btn.secondary {
+  background: var(--border-color);
+  box-shadow: none;
+}
+.create-post-btn.secondary:hover { background: var(--secondary-color); }
+
+.login-inline-hint {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  align-self: center;
+  padding: 6px 10px;
+  border: 1px dashed var(--border-color);
+  border-radius: 6px;
+}
+
+.blog-login-block { margin-top: 24px; }
+
 /* Loading and no posts messages */
 .blog-section-content {
   min-height: 200px;

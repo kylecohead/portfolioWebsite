@@ -13,6 +13,13 @@
   --border-color:rgba(28, 28, 28, 0.1);
   --primary-color: #978cd7;
   --secondary-color: #534ca9;
+  --input-bg: rgba(255,255,255,0.9);
+  --input-text: #1f1f1f;
+  --input-border: rgba(0,0,0,0.2);
+  --input-border-focus: var(--primary-color);
+  --error-bg: #ffe5e5;
+  --error-text: #7f1d1d;
+  --error-border: #f19999;
 }
 
 .dark-mode {
@@ -24,6 +31,13 @@
   --border-color: rgba(160, 160, 160, 0.1);
   --primary-color: #5e78b4;
   --secondary-color: #001c8d;
+  --input-bg: rgba(0,0,0,0.55);
+  --input-text: #ecf0f1;
+  --input-border: rgba(255,255,255,0.18);
+  --input-border-focus: var(--primary-color);
+  --error-bg: #3a0e0e;
+  --error-text: #fca5a5;
+  --error-border: #ef4444;
 }
 
 body {
@@ -56,11 +70,8 @@ body {
   -webkit-overflow-scrolling: touch;
 }
 
-/* For non-locked sections (everything except education) allow normal document scroll */
-/* When locked (education) prevent main pane from scrolling */
 .main-content.lock-scroll { overflow: hidden; }
 
-/* Body shouldn't scroll when we manage internal panes */
 body:not(.education-locked) { overflow: hidden; }
 
 
@@ -80,9 +91,6 @@ html, body, .app-container { max-width: 100%; overflow-x: hidden; }
   .app-container { height: auto; min-height: 100vh; flex-direction: column; overflow: visible; }
   .main-content { height: auto; overflow: visible; padding: 16px 14px 54px; padding-top: 78px; }
 }
-
-/* When education section active, lock outer scrolling so only timeline scrolls */
-/* (lock rule consolidated above) */
 
 /* Prevent body scroll jump when locked */
 body.education-locked {

@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import './Navigation.css'
 
-function Navigation({ activeSection, onSectionChange, darkMode, onDarkModeToggle }) {
+function Navigation({ activeSection, onSectionChange, darkMode, onDarkModeToggle, onLoginClick, onLogoutClick, isAuthenticated }) {
   const [isVisible, setIsVisible] = useState(true)
   const [lastScrollY, setLastScrollY] = useState(0)
 
@@ -43,13 +43,21 @@ function Navigation({ activeSection, onSectionChange, darkMode, onDarkModeToggle
         ))}
       </div>
       
-      <div 
-        className="dark-mode-toggle"
-        onClick={onDarkModeToggle}
-      >
-        <div className={`toggle-slider ${darkMode ? 'dark' : ''}`}>
-          {darkMode ? '☾' : '☀︎'}
+      <div className="nav-right-cluster">
+        <div 
+          className="dark-mode-toggle"
+          onClick={onDarkModeToggle}
+        >
+          <div className={`toggle-slider ${darkMode ? 'dark' : ''}`}>
+            {darkMode ? '☾' : '☀︎'}
+          </div>
         </div>
+        <button
+          className={`nav-auth-btn ${isAuthenticated ? 'logout' : 'login'}`}
+          onClick={isAuthenticated ? onLogoutClick : onLoginClick}
+        >
+          {isAuthenticated ? 'Logout' : 'Login'}
+        </button>
       </div>
     </nav>
   )
