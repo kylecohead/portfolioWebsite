@@ -293,6 +293,20 @@
   }
 }
 
+@media (max-width:600px){
+  .exp-grid { grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap:20px; }
+  .exp-widget { padding:16px 16px 18px; border-radius:20px; }
+  .exp-logo { width:46px; height:46px; }
+  .exp-role { font-size: .95rem; }
+  .exp-company { font-size:.75rem; }
+  .exp-points { font-size:.72rem; }
+}
+
+@media (max-width:420px){
+  .exp-grid { grid-template-columns: 1fr; gap:18px; }
+  .exp-widget { min-height: unset; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .exp-widget {
     animation: none;

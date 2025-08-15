@@ -1,8 +1,9 @@
 .navigation {
+  --sidebar-width: 350px; /* keep in sync with .profile width */
   position: fixed;
   top: 0;
-  left: 350px; /* Start after the profile section */
-  right: 0;
+  left: var(--sidebar-width);
+  width: calc(100% - var(--sidebar-width));
   height: 60px;
   background: var(--card-bg);
   border-bottom: 1px solid var(--border-color);
@@ -12,7 +13,7 @@
   align-items: center;
   padding: 0 20px;
   box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-  transition: transform 0.3s ease-in-out; /* Smooth animation for show/hide */
+  transition: transform 0.3s ease-in-out, width .25s ease, left .25s ease; /* Smooth animation for show/hide */
 }
 
 /* Navigation visible - this is default */
@@ -89,10 +90,20 @@
   transform: translateX(30px);
 }
 
+@media (max-width: 900px) {
+  .navigation { --sidebar-width: 300px; left: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); }
+}
+
+@media (max-width: 820px) {
+  .navigation { --sidebar-width: 280px; left: var(--sidebar-width); width: calc(100% - var(--sidebar-width)); }
+}
+
 @media (max-width: 768px) {
   .navigation {
     left: 0; /* Full width on mobile */
+    width: 100%;
     padding: 0 10px;
+    height: 56px;
   }
   
   .nav-buttons {
@@ -118,4 +129,17 @@
   .toggle-slider.dark {
     transform: translateX(25px);
   }
+}
+
+@media (max-width:600px){
+  .nav-buttons { flex-wrap: wrap; row-gap:6px; }
+  .nav-item { flex: 1 1 auto; min-width: 42%; text-align:center; }
+}
+
+@media (max-width:420px){
+  .navigation { height: 54px; padding:0 6px; }
+  .nav-item { font-size:11px; padding:5px 8px; }
+  .dark-mode-toggle { width:46px; height:24px; }
+  .toggle-slider { width:19px; height:19px; }
+  .toggle-slider.dark { transform: translateX(22px); }
 }

@@ -11,6 +11,8 @@ function BlogSection() {
   const [currentView, setCurrentView] = useState('list'); // 'list', 'create', 'edit'
   const [editingPost, setEditingPost] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedTags, setSelectedTags] = useState([]); // tag filters
+  const [sortOrder, setSortOrder] = useState('newest'); // 'newest first' | 'oldest first'
 
   // Load blog posts
   useEffect(() => {
@@ -62,15 +64,43 @@ function BlogSection() {
     }
   };
 
-  // Simple filter helper
+  // All unique tags (kept stable by sorting) – recompute when posts change
+  const allTags = [...new Set(blogPosts.flatMap(p => Array.isArray(p.tags) ? p.tags : []))]
+    .sort((a, b) => a.localeCompare(b));
+
+  const toggleTag = (tag) => {
+    setSelectedTags(prev => prev.includes(tag) ? prev.filter(t => t !== tag) : [...prev, tag]);
+  };
+
+  const clearTags = () => setSelectedTags([]);
+
+  // Filter + sort helper (search, tags, then date order)
   const getFilteredPosts = () => {
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return blogPosts;
-    return blogPosts.filter(p => {
-      const tags = Array.isArray(p.tags) ? p.tags.join(' ') : '';
-      const haystack = `${p.title || ''} ${p.excerpt || ''} ${p.content || ''} ${tags}`.toLowerCase();
-      return haystack.includes(q);
+    let filtered = blogPosts.filter(p => {
+      // Search check
+      if (q) {
+        const tagsStr = Array.isArray(p.tags) ? p.tags.join(' ') : '';
+        const haystack = `${p.title || ''} ${p.excerpt || ''} ${p.content || ''} ${tagsStr}`.toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+      // Tag filter check (all selected present)
+      if (selectedTags.length) {
+        const postTags = (p.tags || []).map(t => t.toLowerCase());
+        const allPresent = selectedTags.every(t => postTags.includes(t.toLowerCase()));
+        if (!allPresent) return false;
+      }
+      return true;
     });
+
+    // Sort by createdAt
+    filtered = [...filtered].sort((a, b) => {
+      const aTime = a.createdAt ? Date.parse(a.createdAt) : Date.parse(a.date || 0);
+      const bTime = b.createdAt ? Date.parse(b.createdAt) : Date.parse(b.date || 0);
+      if (sortOrder === 'newest') return bTime - aTime;
+      return aTime - bTime;
+    });
+    return filtered;
   };
 
   // Navigation
@@ -124,7 +154,44 @@ function BlogSection() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
+                <select
+                  aria-label="Sort posts by date"
+                  className="search-input blog-sort-select"
+                  value={sortOrder}
+                  onChange={(e) => setSortOrder(e.target.value)}
+                >
+                  <option value="newest">Sort posts: Newest first</option>
+                  <option value="oldest">Sort posts: Oldest first</option>
+                </select>
               </div>
+              {allTags.length > 0 && (
+                <div className="tag-filter-bar" aria-label="Tag filters">
+                  {allTags.map(tag => {
+                    const active = selectedTags.includes(tag);
+                    return (
+                      <button
+                        type="button"
+                        key={tag}
+                        className={`blog-tag tag-filter ${active ? 'active' : ''}`}
+                        onClick={() => toggleTag(tag)}
+                        aria-pressed={active}
+                      >
+                        {tag}
+                      </button>
+                    );
+                  })}
+                  {selectedTags.length > 0 && (
+                    <button
+                      type="button"
+                      className="clear-tags-btn"
+                      onClick={clearTags}
+                      aria-label="Clear selected tag filters"
+                    >
+                      Clear Tags
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
 
             {/* Content */}
