@@ -193,6 +193,49 @@
   background: rgba(255, 255, 255, 0.5);
 }
 
+/* Profile edit controls */
+.profile-edit-controls {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.profile-edit-btn,
+.profile-save-btn,
+.profile-cancel-btn {
+  background: linear-gradient(125deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  font-size: 0.9em;
+  font-weight: 500;
+}
+
+.profile-edit-btn:hover,
+.profile-save-btn:hover,
+.profile-cancel-btn:hover {
+  transform: translateY(-2px);
+}
+
+.profile-cancel-btn {
+  background: var(--border-color);
+  box-shadow: none;
+}
+
+.profile-cancel-btn:hover {
+  background: var(--secondary-color);
+}
+
+.profile-edit-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 @media (max-width: 900px) {
   .profile {
     --sidebar-width: 300px;

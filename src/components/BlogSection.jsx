@@ -7,7 +7,7 @@ import { useAuth } from '../context/AuthContext';
 import { getAllBlogPosts, addBlogPost, deleteBlogPost, updateBlogPost } from '../data/blogData';
 
 function BlogSection() {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, user } = useAuth();
   // State management
   const [blogPosts, setBlogPosts] = useState([]);
   const [currentView, setCurrentView] = useState('list'); // 'list', 'create', 'edit'
@@ -18,14 +18,17 @@ function BlogSection() {
 
   // Load blog posts
   useEffect(() => {
-    const posts = getAllBlogPosts();
+    // If user is logged in, show only their posts
+    // If no user is logged in, show all posts
+    const authorFilter = user?.username || null;
+    const posts = getAllBlogPosts(authorFilter);
     setBlogPosts(posts);
-  }, []);
+  }, [user]);
 
   // Operations
   const handleCreatePost = (postData) => {
     try {
-      const newPost = addBlogPost(postData);
+      const newPost = addBlogPost(postData, user);
       setBlogPosts([newPost, ...blogPosts]);
       setCurrentView('list');
     } catch (error) {
@@ -36,24 +39,30 @@ function BlogSection() {
   const handleDeletePost = (postId) => {
     if (window.confirm('Are you sure you want to delete this post?')) {
       try {
-        const success = deleteBlogPost(postId);
+        const success = deleteBlogPost(postId, user);
         if (success) {
           setBlogPosts(blogPosts.filter(post => post.id !== postId));
         }
       } catch (error) {
         console.error('Error deleting blog post:', error);
+        alert('You can only delete your own posts');
       }
     }
   };
 
   const handleEditPost = (post) => {
+    // Check if user owns the post (should never happen)
+    if (post.author !== user?.username) {
+      alert('You can only edit your own posts');
+      return;
+    }
     setEditingPost(post);
     setCurrentView('edit');
   };
 
   const handleUpdatePost = (postData) => {
     try {
-      const updatedPost = updateBlogPost(editingPost.id, postData);
+      const updatedPost = updateBlogPost(editingPost.id, postData, user);
       if (updatedPost) {
         setBlogPosts(blogPosts.map(post =>
           post.id === editingPost.id ? updatedPost : post
@@ -63,6 +72,8 @@ function BlogSection() {
       }
     } catch (error) {
       console.error('Error updating blog post:', error);
+      // should not happen
+      alert('You can only edit your own posts');
     }
   };
 
@@ -139,8 +150,15 @@ function BlogSection() {
           <>
             {/* Header */}
             <div className="blog-section-header">
-              <h1 className="blog-section-title">GIT Bisect</h1>
-              <p className="blog-section-subtitle">Welcome to my blog, it's a Web Dev project coded by me!</p>
+              <h1 className="blog-section-title">
+                {user ? `${user.displayName}'s Blog` : 'GIT Bisect - All Posts'}
+              </h1>
+              <p className="blog-section-subtitle">
+                {user 
+                  ? `Welcome to ${user.displayName}'s personal blog space!`
+                  : 'Welcome to our community blog - login to see your personal posts!'
+                }
+              </p>
               <div className="blog-section-actions">
                 {isAuthenticated ? (
                   <button
@@ -153,22 +171,24 @@ function BlogSection() {
                 ) : (
                   <span className="login-inline-hint">Login to create posts</span>
                 )}
-                <input
-                  className="search-input"
-                  type="text"
-                  placeholder="Search blog posts..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                />
-                <select
-                  aria-label="Sort posts by date"
-                  className="search-input blog-sort-select"
-                  value={sortOrder}
-                  onChange={(e) => setSortOrder(e.target.value)}
-                >
-                  <option value="newest">Sort posts: Newest first</option>
-                  <option value="oldest">Sort posts: Oldest first</option>
-                </select>
+                <div className="blog-controls-group">
+                  <input
+                    className="search-input"
+                    type="text"
+                    placeholder="Search blog posts..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                  />
+                  <select
+                    aria-label="Sort posts by date"
+                    className="search-input blog-sort-select"
+                    value={sortOrder}
+                    onChange={(e) => setSortOrder(e.target.value)}
+                  >
+                    <option value="newest">Sort posts: Newest first</option>
+                    <option value="oldest">Sort posts: Oldest first</option>
+                  </select>
+                </div>
               </div>
               {allTags.length > 0 && (
                 <div className="tag-filter-bar" aria-label="Tag filters">

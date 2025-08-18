@@ -10,7 +10,7 @@ function BlogPost({ post, onDelete, onEdit }) {
         </div>
         
         <div className="blog-post-excerpt">
-          <p>An introduction to me and why this website exists</p>
+          <p>An introduction to the website author (me) and why this website exists</p>
         </div>
         
         <div className="blog-post-content">
@@ -111,9 +111,16 @@ function BlogPost({ post, onDelete, onEdit }) {
 
       {post.tags && post.tags.length > 0 && (
         <div className="blog-post-tags">
-          {post.tags.map((tag, index) => (
-            <span key={index} className="blog-tag">{tag}</span>
-          ))}
+          <div className="blog-tags-left">
+            {post.tags.map((tag, index) => (
+              <span key={index} className="blog-tag">{tag}</span>
+            ))}
+          </div>
+          {post.authorName && (
+            <div className="blog-author-right">
+              <span className="blog-post-date">by {post.authorName}</span>
+            </div>
+          )}
         </div>
       )}
     </article>
