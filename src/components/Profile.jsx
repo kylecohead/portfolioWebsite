@@ -76,7 +76,6 @@ function Profile() {
           aria-label={editing ? 'Change profile photo' : undefined}
         >
           <img src={displayImage} alt={profileData.name} />
-          {editing && <span className="edit-photo-emoji">📷</span>}
           {editing && <input ref={fileInputRef} type="file" accept="image/*" style={{ display: 'none' }} onChange={handleFileChange} />}
         </div>
         <h2>{profileData.name}</h2>
