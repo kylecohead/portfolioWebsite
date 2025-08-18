@@ -33,7 +33,7 @@ function Additional() {
       docLabel: 'Bronze Presidents Award Certificate',
     },
     {content: 'Selected for U16 South African Water Polo team, 2019',
-      docUrl: '/zaPolo.pdf', //need to add
+      docUrl: '/cairo.pdf', 
       docLabel: 'U16 Water Polo Team Certificate',
     },
     {content: 'Duke of Edinburgh President/’s Award, Gold Standard, 2020',
