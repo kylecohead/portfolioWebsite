@@ -2,7 +2,6 @@ import { createContext, useContext, useState, useCallback } from 'react';
 
 const AuthContext = createContext(null);
 
-// Demo users - should be a database if we had a backend
 const DEMO_USERS = {
   'author': { username: 'author', password: 'klc', displayName: 'Kyle Cohead' },
   'user1': { username: 'user1', password: 'pass1', displayName: 'Demo User 1' },
