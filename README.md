@@ -113,6 +113,24 @@ The application includes demo accounts for testing:
 - **CSS3** - Styling with custom properties and animations
 - **ESLint** - Code quality and consistency
 
+## AI Development Assistance
+
+This project utilised Claude AI assistance for the following development aspects:
+### **Animation and UI Design**
+- **Timeline Animation:** Claude provided guidance on creating the education timeline with scroll-driven animations, including intersection observer implementation and smooth CSS transitions
+- **Navigation Behaviour:** Assisted with implementing the auto-hiding navigation bar that disappears when scrolling down and reappears when scrolling up for a better user experience
+
+### **Content Management**
+- **Blog Post Formatting:** Claude helped implement proper line break formatting for blog post content, ensuring text displays with correct paragraph structure
+
+### **Image Optimisation**
+- **Lazy Loading Implementation:** Claude recommended and helped implement lazy loading for images to improve website performance, ensuring images only load when they're about to be viewed by the user
+- **Base64 Data URLs:** Provided guidance on implementing Base64 data URL conversion for uploaded blog images, allowing users to add images directly to blog posts without requiring a separate file server
+
+### **Technical Implementation**
+- **Responsive Design:** Guidance on creating adaptive layouts that work across all device sizes
+- **Markdown Format:** Guidance on how to correctly format the Read Me, and generated the project tree
+
 ---
 
 **Author:** Kyle Cohead  
