@@ -14,7 +14,7 @@ This portfolio website demonstrates advanced frontend web development skills thr
 - **User profile management** with editable personalised content and photo uploads
 - **Modern CSS architecture** with dark/light mode support
 
-The application uses React for component based architecture, Vite for fast development and building, and implements a complete authentication system with user scoped data management. Content sections (Education, Experience, Additional) display different information based on the logged-in user, with the author's content shown by default when no one is logged in.
+The website uses React for component-based architecture, Vite for fast development and building, and implements a complete authentication system with user-scoped data management.
 
 ## Project Structure
 
@@ -102,7 +102,7 @@ make dev
 
 ## User Authentication & Multi-User Content
 
-The website features a multi user system with different content for each user. The Profile, Blog, Education, Experience/skills, and Additional sections display personalised content based on who is logged in. When no one is logged in, all blog posts are displayed (with a "by" message).
+The website features a multi user system where Education, Experience, and Additional sections display personalised content based on the logged-in user. Blog posts and profiles are also user-specific.
 
 ### Demo Accounts
 
@@ -113,8 +113,8 @@ The website features a multi user system with different content for each user. T
 | `user2` | `pass2` | Demo Artist | 
 
 ### Content Behaviour
-- **When logged out:** Shows author's complete profile and content in all sections, and all blog posts. Nothing is editable and no blog posts can be created
-- **When logged in:** Each user sees their personalised profile (editable), content sections, and thier own blog posts (can edit and create blog posts)
+- **When logged out:** Shows author's content in all sections and shows all blog posts (read-only)
+- **When logged in:** Each user sees their personalised content sections, profile, and blog posts (profile and posts editable editable)
 
 ## Technologies Used
 
@@ -125,27 +125,22 @@ The website features a multi user system with different content for each user. T
 
 ## Key Features
 
-### **Multi User Content System**
-- **User-Specific Sections:** Education, Experience/skills, and Additional sections display different content based on the logged-in user
-- **Fallback Content:** Author's content is shown by default when no user is logged in
+### **Multi-User Content System**
+- **User-Specific Sections:** Education, Experience, and Additional sections display different content based on the logged-in user
 - **Data Structure:** Separate data files (`educationData.js`, `experienceData.js`, `additionalData.js`) manage content for each user
 - **Seamless Switching:** Content updates automatically when users log in/out
 
 ### **Interactive Components**
 - **Auto-hiding Navigation:** Disappears on scroll down, reappears on scroll up
 - **Animated Timeline:** Education section with scroll driven animations and progress tracking
-- **Responsive Layouts:** All sections adapt to different screen sizes
-- **Component Hover:** Hovering over buttons gives visual feedback, and changes cursor to pointer to indicate that element can be interacted with
-- **Blog Posts:** Can be filtered by existing tags, can be sorted by publish date, are searchable, include optional photo upldoad, and can be eddited/deleted by the post author
-- **Content Sections:** Incorporate element load in animations and support document URL's
-- **Light/dark Mode:** Toggle included in navigation bar, beside login/logout button
-- **Profile Editing:** Logged in users can edit thier profile photo, interests, and plans after graduation, using the button at the bottom of thier profile (only visible when loged in)
-
+- **Blog Functionality:** Filter by tags, sort by date, search, optional photo upload, edit/delete by author
+- **Profile Management:** Users can edit profile photo, interests, and plans after graduation
+- **Responsive Design:** All sections adapt to different screen sizes with hover feedback
+- **Dark/Light Mode:** Toggle included in navigation bar
 
 ### **User Management**
 - **Authentication System:** Login/logout functionality with user session management
-- **Profile Editing:** Users can edit their profile information and change thei profile photo
-- **Blog Management:** Create, edit, and delete blog posts scoped to logged-in user
+- **Content Scoping:** All user data (profile, blog posts, content sections) isolated per logged-in user
 
 ## AI Development Assistance
 
@@ -163,7 +158,7 @@ This project utilised Claude AI assistance for the following development aspects
 
 ### **Technical Implementation**
 - **Responsive Design:** Guidance on creating adaptive layouts that work across all device sizes
-- **Markdown Format:** Guidance on how to correctly format the Read Me, and generated the project structure
+- **Markdown Format:** Guidance on how to correctly format the README and generated the project structure
 
 ---
 
