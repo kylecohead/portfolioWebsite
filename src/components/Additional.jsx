@@ -1,77 +1,21 @@
 import './Additional.css'
 import { useEffect, useRef, useState } from 'react'
+import { useAuth } from '../context/AuthContext.jsx'
+import { getUserAdditional } from '../data/additionalData.js'
 
 function Additional() {
+  const { user } = useAuth()
+  const additionalData = getUserAdditional(user?.username)
+  
   const tabs = [
     { key: 'projects', label: 'Projects' },
     { key: 'awards', label: 'Awards' },
     { key: 'certifications', label: 'Certifications' },
   ]
 
-  const projects = [
-    {
-      title: 'Portfolio Website',
-      image: '/web.png',
-      docUrl: '/webDev1.pdf',
-      docLabel: 'Project Spec',
-      blurb:
-        'This website! A React + Vite SPA which includes log-in and log-out functionality, blog posts, and various information sections. Languages used include HTML, JavaScript, and CSS.',
-    },
-    {
-      title: 'Smart Prepaid Energy Controller',
-      image: '/controller.png',
-      docUrl: '/controllerFinal.pdf',
-      docLabel: 'Project Report',
-      blurb:
-        'A system that enables accurate energy monitoring, load regulation with prepaid metering, RFID auth, OLED display, keypad input, and SD backup. Languages used include C ARM assembly.',
-    },
-  ]
-
-  const awards = [
-    {content: 'Duke of Edinburgh President/’s Award, Bronze Standard, 2019',
-      /* docUrl: '/duke_of_edinburgh_bronze.pdf', 
-      docLabel: 'Bronze Presidents Award Certificate', */
-    },
-    {content: 'Selected for U16 South African Water Polo team, 2019',
-      docUrl: '/cairo.pdf', 
-      docLabel: 'U16 Water Polo Team Certificate',
-    },
-    {content: 'Duke of Edinburgh President/’s Award, Gold Standard, 2020',
-      /* docUrl: '/duke_of_edinburgh_gold.pdf', 
-      docLabel: 'Gold Presidents Award Certificate', */
-    },
-    {content: 'Water Polo Colours, St. Stithians Boys College, 2021',
-      /* docUrl: '/water_polo_colours.pdf', 
-      docLabel: 'Water Polo Colours Certificate', */
-    },
-    {content: 'Academic Honours, St. Stithians Boys College, 2021',
-      /* docUrl: '/academic_honours.pdf', 
-      docLabel: 'Academic Honours Certificate', */
-    },
-    {content: 'Dean\’s List, Long Island University, 2022',
-      docUrl: '/deans.pdf',
-      docLabel: 'Deans List Letter',
-    },
-    {content: 'Cum Laude in 2023 Academic Year, Stellenbosch University, 2024',
-      /* docUrl: '/cum_laude_2023.pdf',
-      docLabel: '2024 Cum Laude Certificate', */
-    },
-    {content: 'Cum Laude in 2024 Academic Year, Stellenbosch University, 2025',
-      /* docUrl: '/cum_laude_2024.pdf',
-      docLabel: '2025 Cum Laude Certificate', */
-    }
-  ]
-
-  const certifications = [
-    {content: 'Lifeguarding with CPR/AED for Professional Rescuers and First Aid (expired)',
-      docUrl: '/redCross.pdf',
-      docLabel: 'CPR/AED Certification',
-    },
-    {content: 'Inland Skippers License',
-      /* docUrl: '/skippers.pdf',
-      docLabel: 'Skippers License', */
-    }
-  ]
+  const projects = additionalData.projects
+  const awards = additionalData.awards
+  const certifications = additionalData.certifications
 
   const [activeIdx, setActiveIdx] = useState(0)
   const goTo = (i) => setActiveIdx(i)
