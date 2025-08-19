@@ -129,7 +129,7 @@ This project utilised Claude AI assistance for the following development aspects
 
 ### **Technical Implementation**
 - **Responsive Design:** Guidance on creating adaptive layouts that work across all device sizes
-- **Markdown Format:** Guidance on how to correctly format the Read Me, and generated the project tree
+- **Markdown Format:** Guidance on how to correctly format the Read Me, and generated the project structure
 
 ---
 
