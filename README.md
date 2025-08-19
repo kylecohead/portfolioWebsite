@@ -135,6 +135,12 @@ The website features a multi user system with different content for each user. T
 - **Auto-hiding Navigation:** Disappears on scroll down, reappears on scroll up
 - **Animated Timeline:** Education section with scroll driven animations and progress tracking
 - **Responsive Layouts:** All sections adapt to different screen sizes
+- **Component Hover:** Hovering over buttons gives visual feedback, and changes cursor to pointer to indicate that element can be interacted with
+- **Blog Posts:** Can be filtered by existing tags, can be sorted by publish date, are searchable, include optional photo upldoad, and can be eddited/deleted by the post author
+- **Content Sections:** Incorporate element load in animations and support document URL's
+- **Light/dark Mode:** Toggle included in navigation bar, beside login/logout button
+- **Profile Editing:** Logged in users can edit thier profile photo, interests, and plans after graduation, using the button at the bottom of thier profile (only visible when loged in)
+
 
 ### **User Management**
 - **Authentication System:** Login/logout functionality with user session management
