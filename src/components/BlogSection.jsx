@@ -155,8 +155,8 @@ function BlogSection() {
               </h1>
               <p className="blog-section-subtitle">
                 {user 
-                  ? `Welcome to ${user.displayName}'s personal blog space!`
-                  : 'Welcome to our community blog - login to see your personal posts!'
+                  ? `Welcome to ${user.displayName}'s personal blog space`
+                  : 'Welcome to the blog, login to see your personal posts'
                 }
               </p>
               <div className="blog-section-actions">
