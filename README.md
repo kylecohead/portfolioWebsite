@@ -1,14 +1,121 @@
-# React + Vite
+# Portfolio Website - Computer Science 343 Project 1
 
-User login:
-Username: author
-Password: klc
+A modern, responsive personal portfolio website built with React and Vite. This project showcases a frontend only web development featuring user authentication, blog functionality, and a user interface with page animations and a device responsive design.
 
-demo users: 
-- user1, pass1; user2, pass2
+## Project Description
 
-Refrences: 
-- Claude AI, used for formatting content with line breaks in blog posts.
-- Claude AI, reccomended i use lazy loading for images to improve website performance. Images only load when they are about to be seen by the user. Also helped with hiding nav bar when scrolling down.
-- Claude AI, Base64 data URL for images uploaded to blog for display.
-- https://oxford.shorthandstories.com/ai-a-history/index.html#group-section-2000s-wxTnRxmeQq, inspirationg for my education timeline.
+This portfolio website demonstrates advanced frontend web development skills through:
+
+- **Multi-user authentication system** with login/logout functionality
+- **Dynamic blog platform** where users can create, edit, and delete posts
+- **Responsive design** that adapts to all screen sizes
+- **Interactive UI elements** including scroll-driven animations and smooth transitions
+- **User profile management** with editable content and photo uploads
+- **Modern CSS architecture** with dark/light mode support
+
+The application uses React for component-based architecture, Vite for fast development and building, and implements a complete authentication system with user scoped data management.
+
+## Project Structure
+
+```
+25964917-rw343-project1/
+├── public/
+│   ├── profile-photo.jpg       # Default profile image
+│   ├── *.png                   # Company logos and project images
+│   └── *.pdf                   # Transcripts and certificates
+├── src/
+│   ├── components/            # React components
+│   │   ├── BlogPost.jsx      # Individual blog post display
+│   │   ├── BlogPostForm.jsx  # Blog post creation/editing form
+│   │   ├── BlogSection.jsx   # Main blog functionality
+│   │   ├── Education.jsx     # Education with animated timeline
+│   │   ├── Experience.jsx    # Work experience cards
+│   │   ├── LoginForm.jsx     # User login form
+│   │   ├── LoginModal.jsx    # Login modal dialog
+│   │   ├── Navigation.jsx    # Top navigation bar
+│   │   ├── Profile.jsx       # User profile management
+│   │   ├── Projects.jsx      # Projects showcase
+│   │   └── Additional.jsx    # Additional content section
+│   ├── context/
+│   │   └── AuthContext.jsx   # Authentication state management
+│   ├── data/
+│   │   ├── blogData.js       # Blog post operations and storage
+│   │   └── userData.js       # User profile data management
+│   ├── App.jsx               # Main application component
+│   ├── main.jsx              # Application entry point
+│   ├── App.css               # Global styles
+│   └── index.css             # Base CSS styles
+├── eslint.config.js          # ESLint configuration
+├── vite.config.js            # Vite configuration
+├── package.json              # Dependencies and scripts
+├── Makefile                  # Build automation
+├── index.html                # HTML entry point
+└── README.md                 # Project documentation
+```
+
+## How to Run the Makefile
+
+**For Teaching Assistants:** This project uses a Makefile to simplify dependency installation and local development. The `node_modules` folder is excluded from the repository and must be installed locally.
+
+### Required Commands for TAs
+
+1. **Install Dependencies** (Required first step)
+   ```bash
+   make install
+   ```
+   This installs all npm dependencies locally. The `node_modules` folder is not included in the repository.
+
+2. **Start Development Server**
+   ```bash
+   make dev
+   ```
+   Starts the Vite development server at `http://localhost:5173`
+
+### All Available Make Commands
+
+```bash
+make help      # Display all available commands
+make install   # Install all npm dependencies (REQUIRED FIRST)
+make dev       # Start the development server
+make build     # Build the project for production
+make clean     # Remove node_modules and dist folders
+```
+
+### Quick Setup for TAs
+
+```bash
+# Navigate to project directory
+cd 25964917-rw343-project1
+
+# Install dependencies (this creates node_modules locally)
+make install
+
+# Start the development server
+make dev
+```
+
+**Important:** The `node_modules` directory is gitignored and not pushed to GitLab. You must run `make install` first to download dependencies.
+
+## User Authentication
+
+The application includes demo accounts for testing:
+
+| Username | Password | Description |
+|----------|----------|-------------|
+| `author` | `klc` | Main author account |
+| `user1` | `pass1` | Demo User 1 |
+| `user2` | `pass2` | Demo User 2 |
+
+## Technologies Used
+
+- **React 19.1.0** - Frontend framework
+- **Vite 4.6.0** - Build tool and development server
+- **CSS3** - Styling with custom properties and animations
+- **ESLint** - Code quality and consistency
+
+---
+
+**Author:** Kyle Cohead  
+**Course:** Computer Science 343 - Web Development  
+**Institution:** Stellenbosch University  
+**Year:** 2025
