@@ -7,13 +7,14 @@ A modern, responsive personal portfolio website built with React and Vite. This 
 This portfolio website demonstrates advanced frontend web development skills through:
 
 - **Multi-user authentication system** with login/logout functionality
+- **User-specific content sections** with personalised education, experience/skills, and additional accomplishments
 - **Dynamic blog platform** where users can create, edit, and delete posts
 - **Responsive design** that adapts to all screen sizes
 - **Interactive UI elements** including scroll-driven animations and smooth transitions
-- **User profile management** with editable content and photo uploads
+- **User profile management** with editable personalised content and photo uploads
 - **Modern CSS architecture** with dark/light mode support
 
-The application uses React for component-based architecture, Vite for fast development and building, and implements a complete authentication system with user scoped data management.
+The application uses React for component based architecture, Vite for fast development and building, and implements a complete authentication system with user scoped data management. Content sections (Education, Experience, Additional) display different information based on the logged-in user, with the author's content shown by default when no one is logged in.
 
 ## Project Structure
 
@@ -40,7 +41,10 @@ The application uses React for component-based architecture, Vite for fast devel
 │   │   └── AuthContext.jsx   # Authentication state management
 │   ├── data/
 │   │   ├── blogData.js       # Blog post operations and storage
-│   │   └── userData.js       # User profile data management
+│   │   ├── userData.js       # User profile data management
+│   │   ├── educationData.js  # User specific education content
+│   │   ├── experienceData.js # User specific work experience and skills
+│   │   └── additionalData.js # User specific projects, awards, certifications
 │   ├── App.jsx               # Main application component
 │   ├── main.jsx              # Application entry point
 │   ├── App.css               # Global styles
@@ -96,15 +100,21 @@ make dev
 
 **Important:** The `node_modules` directory is gitignored and not pushed to GitLab. You must run `make install` first to download dependencies.
 
-## User Authentication
+## User Authentication & Multi-User Content
 
-The application includes demo accounts for testing:
+The website features a multi user system with different content for each user. The Profile, Blog, Education, Experience/skills, and Additional sections display personalised content based on who is logged in. When no one is logged in, all blog posts are displayed (with a "by" message).
 
-| Username | Password | Description |
-|----------|----------|-------------|
-| `author` | `klc` | Main author account |
-| `user1` | `pass1` | Demo User 1 |
-| `user2` | `pass2` | Demo User 2 |
+### Demo Accounts
+
+| Username | Password | Profile Theme | 
+|----------|----------|---------------|
+| `author` | `klc` | Website Author | 
+| `user1` | `pass1` | Demo Chef | 
+| `user2` | `pass2` | Demo Artist | 
+
+### Content Behaviour
+- **When logged out:** Shows author's complete profile and content in all sections, and all blog posts. Nothing is editable and no blog posts can be created
+- **When logged in:** Each user sees their personalised profile (editable), content sections, and thier own blog posts (can edit and create blog posts)
 
 ## Technologies Used
 
@@ -112,6 +122,24 @@ The application includes demo accounts for testing:
 - **Vite 4.6.0** - Build tool and development server
 - **CSS3** - Styling with custom properties and animations
 - **ESLint** - Code quality and consistency
+
+## Key Features
+
+### **Multi User Content System**
+- **User-Specific Sections:** Education, Experience/skills, and Additional sections display different content based on the logged-in user
+- **Fallback Content:** Author's content is shown by default when no user is logged in
+- **Data Structure:** Separate data files (`educationData.js`, `experienceData.js`, `additionalData.js`) manage content for each user
+- **Seamless Switching:** Content updates automatically when users log in/out
+
+### **Interactive Components**
+- **Auto-hiding Navigation:** Disappears on scroll down, reappears on scroll up
+- **Animated Timeline:** Education section with scroll driven animations and progress tracking
+- **Responsive Layouts:** All sections adapt to different screen sizes
+
+### **User Management**
+- **Authentication System:** Login/logout functionality with user session management
+- **Profile Editing:** Users can edit their profile information and change thei profile photo
+- **Blog Management:** Create, edit, and delete blog posts scoped to logged-in user
 
 ## AI Development Assistance
 
