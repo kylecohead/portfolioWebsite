@@ -114,7 +114,9 @@ The website features a multi user system where Education, Experience, and Additi
 
 ### Content Behaviour
 - **When logged out:** Shows author's content in all sections and shows all blog posts (read-only)
-- **When logged in:** Each user sees their personalised content sections, profile, and blog posts (profile and posts editable editable)
+- **When logged in:** Each user sees their personalised content sections, profile, and blog posts (profile and posts editable)
+
+All users are hardcoded demo accounts; user registration functionality is intentionally not supported (not required).
 
 ## Technologies Used
 
