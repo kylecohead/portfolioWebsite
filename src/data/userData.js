@@ -1,6 +1,6 @@
-// userData.js - Manages user-specific profile data
+// userData.js - Hardcoded user profile data
 
-// Default profile data for different users
+// Profile data for (demo) users
 const DEFAULT_PROFILES = {
   'author': {
     name: 'Kyle Cohead',
@@ -22,42 +22,23 @@ const DEFAULT_PROFILES = {
   }
 };
 
-// In-memory storage for user profiles (simulates database)
+// In-memory storage (allows edits to existing users only, no additions)
 let userProfiles = { ...DEFAULT_PROFILES };
 
 // Get profile data for a specific user
 export const getUserProfile = (username) => {
-  // If no username provided, return author's profile (for when no one is logged in)
-  if (!username) {
-    return userProfiles['author'];
-  }
-  
-  // Return user's profile or create default if doesn't exist
-  if (!userProfiles[username]) {
-    userProfiles[username] = {
-      name: username,
-      profileImage: '/profile-photo.jpg',
-      interests: 'Welcome to the platform! Tell us about your interests.',
-      plans: 'Share your future plans and goals here.'
-    };
-  }
-  
+  // Default to author when not logged in
+  if (!username || !userProfiles[username]) return userProfiles['author'];
   return userProfiles[username];
 };
 
 // Update profile data for a specific user
 export const updateUserProfile = (username, profileData) => {
-  if (!username) return null;
-  
-  userProfiles[username] = {
-    ...userProfiles[username],
-    ...profileData
-  };
-  
+  // No user creation
+  if (!username || !userProfiles[username]) return null;
+  userProfiles[username] = { ...userProfiles[username], ...profileData };
   return userProfiles[username];
 };
 
 // Get all users (for admin purposes if needed)
-export const getAllUsers = () => {
-  return Object.keys(userProfiles);
-};
+export const getAllUsers = () => Object.keys(DEFAULT_PROFILES);

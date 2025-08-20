@@ -70,8 +70,28 @@ export const additionalData = {
                 content: 'Inland Skippers License',
                 /* docUrl: '/skippers.pdf',
                 docLabel: 'Skippers License', */
-            }
-            ,
+            },
+            {
+                content: 'MATLAB Onramp',
+                docUrl: '/onramp.pdf',
+                docLabel: 'MATLAB Onramp Certificate',
+            },
+            {
+                content: 'Introduction to Linear Algebra with MATLAB',
+                docUrl: '/intro.pdf',
+                docLabel: 'MATLAB Linear Algebra Certificate',
+            },
+            {
+                content: 'Solving Ordinary Differential Equations with MATLAB',
+                docUrl: '/ord.pdf',
+                docLabel: 'MATLAB Ordinary DE\'s Certificate',
+            },
+            {
+                content: 'Solving Non-linear Differential Equations with MATLAB',
+                docUrl: '/nonlinear.pdf',
+                docLabel: 'MATLAB Non-linear DE\'s Certificate',
+            },
+
         ]
     },
 
