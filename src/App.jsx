@@ -28,7 +28,7 @@ function App() {
   }, [activeSection])
 
   const renderContent = () => {
-    switch(activeSection) {
+    switch (activeSection) {
       case 'education':
         return <Education />
       case 'experience':
@@ -43,8 +43,8 @@ function App() {
 
   return (
     <div className="app-container">
-      <Navigation 
-        activeSection={activeSection} 
+      <Navigation
+        activeSection={activeSection}
         onSectionChange={setActiveSection}
         darkMode={darkMode}
         onDarkModeToggle={() => setDarkMode(!darkMode)}
@@ -52,10 +52,10 @@ function App() {
         onLogoutClick={logout}
         isAuthenticated={isAuthenticated}
       />
-      
-  <Profile />
-      
-  <div className={`main-content ${activeSection==='education' ? 'lock-scroll' : ''}`}>
+
+      <Profile />
+
+      <div className={`main-content ${activeSection === 'education' ? 'lock-scroll' : ''}`}>
         {renderContent()}
       </div>
       <LoginModal open={loginOpen && !isAuthenticated} onClose={() => setLoginOpen(false)} />

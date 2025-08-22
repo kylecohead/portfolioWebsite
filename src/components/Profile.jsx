@@ -26,14 +26,14 @@ function Profile() {
   const canEdit = isAuthenticated && user?.username;
 
   const startEdit = () => {
-    setLocalDraft({...profileData});
+    setLocalDraft({ ...profileData });
     setDraftPhotoSrc(profileData.profileImage);
     setEditing(true);
   };
 
   const cancelEdit = () => {
     setEditing(false);
-    setLocalDraft({...profileData});
+    setLocalDraft({ ...profileData });
     setDraftPhotoSrc(null);
   };
 
@@ -42,14 +42,14 @@ function Profile() {
       ...localDraft,
       profileImage: draftPhotoSrc || profileData.profileImage
     };
-    
+
     if (user?.username) {
       const saved = updateUserProfile(user.username, updatedProfile);
       if (saved) {
         setProfileData(saved);
       }
     }
-    
+
     setEditing(false);
     setDraftPhotoSrc(null);
   };

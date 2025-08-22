@@ -154,7 +154,7 @@ function BlogSection() {
                 {user ? `${user.displayName}'s Blog` : 'GIT Bisect - All Posts'}
               </h1>
               <p className="blog-section-subtitle">
-                {user 
+                {user
                   ? `Welcome to ${user.displayName}'s personal blog space`
                   : 'Welcome to the blog, login to see your personal posts'
                 }

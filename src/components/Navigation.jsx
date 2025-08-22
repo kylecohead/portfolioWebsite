@@ -37,7 +37,7 @@ function Navigation({ activeSection, onSectionChange, darkMode, onDarkModeToggle
       <div className="nav-buttons">
         {/* Navigation section buttons */}
         {navItems.map((item) => (
-          <button 
+          <button
             key={item.id}
             className={`nav-item ${activeSection === item.id ? 'active' : ''}`}
             onClick={() => onSectionChange(item.id)}
@@ -46,10 +46,10 @@ function Navigation({ activeSection, onSectionChange, darkMode, onDarkModeToggle
           </button>
         ))}
       </div>
-      
+
       <div className="nav-right-cluster">
         {/* Dark/light mode toggle */}
-        <div 
+        <div
           className="dark-mode-toggle"
           onClick={onDarkModeToggle}
         >

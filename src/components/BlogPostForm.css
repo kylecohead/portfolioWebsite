@@ -95,7 +95,7 @@
   font-size: 14px;
   font-weight: 500;
   transition: background 0.3s ease;
-  border-radius: 6px; 
+  border-radius: 6px;
 }
 
 .add-tag-btn:hover {
@@ -265,22 +265,22 @@
     margin: 0;
     width: 100%;
   }
-  
+
   .tags-input-container {
     /* Stack tag inputs vertically on mobile */
     flex-direction: column;
   }
-  
+
   .images-preview {
     /* Single column for images on mobile */
     grid-template-columns: 1fr;
   }
-  
+
   .form-actions {
     /* Stack form buttons vertically on mobile */
     flex-direction: column;
   }
-  
+
   .submit-btn,
   .cancel-btn {
     /* Full width buttons on mobile */

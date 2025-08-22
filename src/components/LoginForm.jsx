@@ -39,7 +39,7 @@ export default function LoginForm({ onSuccess }) {
         <span>Password</span>
         <input
           type="password"
-            value={password}
+          value={password}
           onChange={(e) => setPassword(e.target.value)}
           autoComplete="current-password"
           required

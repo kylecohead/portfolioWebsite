@@ -1,12 +1,12 @@
 import './Experience.css'
 import { useMemo } from 'react'
 import { useAuth } from '../context/AuthContext.jsx'
-import { getUserExperience} from '../data/experienceData.js'
+import { getUserExperience } from '../data/experienceData.js'
 
 function Experience() {
   const { user } = useAuth()
   const items = useMemo(() => getUserExperience(user?.username), [user?.username])
-  
+
   return (
     <section className="experience-section">
       <header className="edu-hero">
@@ -14,7 +14,7 @@ function Experience() {
           <span className="edu-hero-outline" aria-hidden="true">Experience & Skills</span>
           <span className="edu-hero-fill">Experience & Skills</span>
         </h2>
-        <p className="edu-hero-tag">A summary of internships, job shadowing, and work 
+        <p className="edu-hero-tag">A summary of internships, job shadowing, and work
           experience that I have completed over the last few years.</p>
         <div className="edu-hero-divider" />
       </header>
@@ -26,7 +26,7 @@ function Experience() {
                 {e.logo ? (
                   <img src={e.logo} alt={e.company + ' logo'} className="exp-logo-img" />
                 ) : (
-                  e.company.split(' ').map(w => w[0]).join('').slice(0,3)
+                  e.company.split(' ').map(w => w[0]).join('').slice(0, 3)
                 )}
               </div>
               <div className="exp-headings">

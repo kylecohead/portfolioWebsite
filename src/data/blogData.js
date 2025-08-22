@@ -47,7 +47,7 @@ export const updateBlogPost = (id, updatedData, currentUser) => {
     if (post.author !== currentUser?.username) {
       throw new Error('You can only edit your own posts');
     }
-    
+
     blogPosts[index] = {
       ...blogPosts[index],
       ...updatedData,
@@ -63,13 +63,13 @@ export const updateBlogPost = (id, updatedData, currentUser) => {
 export const deleteBlogPost = (id, currentUser) => {
   const postIndex = blogPosts.findIndex(post => post.id === parseInt(id));
   if (postIndex === -1) return false;
-  
+
   const post = blogPosts[postIndex];
   // Check if current user owns this post (should never have to check)
   if (post.author !== currentUser?.username) {
     throw new Error('You can only delete your own posts');
   }
-  
+
   blogPosts.splice(postIndex, 1);
   return true;
 };

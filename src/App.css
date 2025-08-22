@@ -9,13 +9,13 @@
   --bg-color: linear-gradient(135deg, #ffffff 0%, #a4a4a4 100%);
   --text-color: #1f1f1f84;
   --card-bg: rgba(226, 226, 226, 0.7);
-  --profile-bg:  rgba(226, 226, 226, 0.7);
-  --border-color:rgba(28, 28, 28, 0.1);
+  --profile-bg: rgba(226, 226, 226, 0.7);
+  --border-color: rgba(28, 28, 28, 0.1);
   --primary-color: #978cd7;
   --secondary-color: #534ca9;
-  --input-bg: rgba(255,255,255,0.9);
+  --input-bg: rgba(255, 255, 255, 0.9);
   --input-text: #1f1f1f;
-  --input-border: rgba(0,0,0,0.2);
+  --input-border: rgba(0, 0, 0, 0.2);
   --input-border-focus: var(--primary-color);
   --error-bg: #ffe5e5;
   --error-text: #7f1d1d;
@@ -31,9 +31,9 @@
   --border-color: rgba(160, 160, 160, 0.1);
   --primary-color: #5e78b4;
   --secondary-color: #001c8d;
-  --input-bg: rgba(0,0,0,0.55);
+  --input-bg: rgba(0, 0, 0, 0.55);
   --input-text: #ecf0f1;
-  --input-border: rgba(255,255,255,0.18);
+  --input-border: rgba(255, 255, 255, 0.18);
   --input-border-focus: var(--primary-color);
   --error-bg: #3a0e0e;
   --error-text: #fca5a5;
@@ -47,49 +47,107 @@ body {
   color: var(--text-color);
   min-height: 100vh;
   transition: background 0.3s ease, color 0.3s ease;
-  overscroll-behavior: none; /* prevent viewport bounce */
+  overscroll-behavior: none;
+  /* prevent viewport bounce */
   -webkit-text-size-adjust: 100%;
 }
 
 .app-container {
   display: flex;
-  height: 100dvh; /* lock layout to viewport */
-  min-height: 100vh; /* fallback */
-  overflow: hidden; /* prevent body scroll showing */
+  height: 100dvh;
+  /* lock layout to viewport */
+  min-height: 100vh;
+  /* fallback */
+  overflow: hidden;
+  /* prevent body scroll showing */
 }
 
 .main-content {
   flex: 1 1 auto;
   padding: 40px;
-  padding-top: 100px; /* Account for fixed navigation over main content */
+  padding-top: 100px;
+  /* Account for fixed navigation over main content */
   background: transparent;
   position: relative;
-  overscroll-behavior: contain; /* only have scroll effects to this pane */
-  overflow-y: auto; /* internal scroll */
+  overscroll-behavior: contain;
+  /* only have scroll effects to this pane */
+  overflow-y: auto;
+  /* internal scroll */
   height: 100%;
   -webkit-overflow-scrolling: touch;
 }
 
-.main-content.lock-scroll { overflow: hidden; }
+.main-content.lock-scroll {
+  overflow: hidden;
+}
 
-body:not(.education-locked) { overflow: hidden; }
+body:not(.education-locked) {
+  overflow: hidden;
+}
 
 
-.responsive-text { font-size: clamp(.85rem, 2.2vw, 1rem); }
-.no-wrap { white-space: nowrap; }
+.responsive-text {
+  font-size: clamp(.85rem, 2.2vw, 1rem);
+}
+
+.no-wrap {
+  white-space: nowrap;
+}
 
 /* Prevent horizontal overflow on very small devices */
-html, body, .app-container { max-width: 100%; overflow-x: hidden; }
+html,
+body,
+.app-container {
+  max-width: 100%;
+  overflow-x: hidden;
+}
 
-@media (max-width: 1024px) { .main-content { padding: 32px 32px 40px; padding-top: 90px; } }
-@media (max-width: 780px) { .main-content { padding: 26px 22px 46px; padding-top: 88px; } }
-@media (max-width: 600px) { .main-content { padding: 20px 18px 50px; padding-top: 82px; } }
+@media (max-width: 1024px) {
+  .main-content {
+    padding: 32px 32px 40px;
+    padding-top: 90px;
+  }
+}
+
+@media (max-width: 780px) {
+  .main-content {
+    padding: 26px 22px 46px;
+    padding-top: 88px;
+  }
+}
+
+@media (max-width: 600px) {
+  .main-content {
+    padding: 20px 18px 50px;
+    padding-top: 82px;
+  }
+}
+
 @media (max-width: 420px) {
+
   /* On very small screens revert to normal document scrolling */
-  html, body { height: auto; }
-  body { overflow: auto !important; }
-  .app-container { height: auto; min-height: 100vh; flex-direction: column; overflow: visible; }
-  .main-content { height: auto; overflow: visible; padding: 16px 14px 54px; padding-top: 78px; }
+  html,
+  body {
+    height: auto;
+  }
+
+  body {
+    overflow: auto !important;
+  }
+
+  .app-container {
+    height: auto;
+    min-height: 100vh;
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .main-content {
+    height: auto;
+    overflow: visible;
+    padding: 16px 14px 54px;
+    padding-top: 78px;
+  }
 }
 
 /* Prevent body scroll jump when locked */
@@ -98,8 +156,22 @@ body.education-locked {
 }
 
 @media (max-width: 768px) {
+
   /* Mobile / stacked layout: allow natural page scroll under profile */
-  body { overflow: auto !important; }
-  .app-container { flex-direction: column; height: auto; min-height: 100vh; overflow: visible; }
-  .main-content { height: auto; overflow: visible; padding: 20px; }
+  body {
+    overflow: auto !important;
+  }
+
+  .app-container {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
+  }
+
+  .main-content {
+    height: auto;
+    overflow: visible;
+    padding: 20px;
+  }
 }

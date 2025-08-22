@@ -15,7 +15,7 @@ function Education() {
   useEffect(() => {
     // Use rAF to ensure DOM is painted before adjusting scroll
     requestAnimationFrame(() => {
-      try { window.scrollTo({ top: 0, left: 0, behavior: 'auto' }) } catch {}
+      try { window.scrollTo({ top: 0, left: 0, behavior: 'auto' }) } catch { }
       const el = timelineRef.current
       if (el) {
         try { el.scrollTo({ top: 0, left: 0, behavior: 'auto' }) } catch { el.scrollTop = 0 }
@@ -56,7 +56,7 @@ function Education() {
     }
   }, [])
 
-  const variants = ['float-left','float-right','float-up','float-down','float-scale','float-tilt']
+  const variants = ['float-left', 'float-right', 'float-up', 'float-down', 'float-scale', 'float-tilt']
   return (
     <section className="education-section" style={{ ['--progress']: `${progress}%` }}>
       <header className="edu-hero">

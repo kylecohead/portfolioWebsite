@@ -15,9 +15,9 @@ export function AuthProvider({ children }) {
   const login = useCallback((username, password) => {
     const foundUser = DEMO_USERS[username];
     if (foundUser && foundUser.password === password) {
-      setUser({ 
-        username: foundUser.username, 
-        displayName: foundUser.displayName 
+      setUser({
+        username: foundUser.username,
+        displayName: foundUser.displayName
       });
       setError(null);
       return true;

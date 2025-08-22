@@ -5,7 +5,8 @@
 
 /* match Education section */
 .experience-section .edu-hero {
-  margin: -14px 0 12px; /* pull up */
+  margin: -14px 0 12px;
+  /* pull up */
   padding: 4px 0 0;
 }
 
@@ -196,7 +197,7 @@
   object-fit: contain;
   border-radius: 12px;
   display: block;
-  box-shadow: 0 1px 4px rgba(0,0,0,0.10);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.10);
   border: 2.5px solid transparent;
 }
 
@@ -293,18 +294,44 @@
   }
 }
 
-@media (max-width:600px){
-  .exp-grid { grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap:20px; }
-  .exp-widget { padding:16px 16px 18px; border-radius:20px; }
-  .exp-logo { width:46px; height:46px; }
-  .exp-role { font-size: .95rem; }
-  .exp-company { font-size:.75rem; }
-  .exp-points { font-size:.72rem; }
+@media (max-width:600px) {
+  .exp-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+  }
+
+  .exp-widget {
+    padding: 16px 16px 18px;
+    border-radius: 20px;
+  }
+
+  .exp-logo {
+    width: 46px;
+    height: 46px;
+  }
+
+  .exp-role {
+    font-size: .95rem;
+  }
+
+  .exp-company {
+    font-size: .75rem;
+  }
+
+  .exp-points {
+    font-size: .72rem;
+  }
 }
 
-@media (max-width:420px){
-  .exp-grid { grid-template-columns: 1fr; gap:18px; }
-  .exp-widget { min-height: unset; }
+@media (max-width:420px) {
+  .exp-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .exp-widget {
+    min-height: unset;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

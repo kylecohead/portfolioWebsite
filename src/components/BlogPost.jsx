@@ -1,7 +1,7 @@
 import './BlogPost.css';
 
 function BlogPost({ post, onDelete, onEdit }) {
-  
+
   const handleDelete = () => onDelete && onDelete(post.id);
   const handleEdit = () => onEdit && onEdit(post);
 
@@ -19,7 +19,7 @@ function BlogPost({ post, onDelete, onEdit }) {
           <span className="blog-post-date">{post.date}</span>
           <div className="post-actions">
             {onEdit && (
-              <button 
+              <button
                 onClick={handleEdit}
                 className="edit-post-btn"
                 aria-label={`Edit post: ${post.title}`}
@@ -29,7 +29,7 @@ function BlogPost({ post, onDelete, onEdit }) {
               </button>
             )}
             {onDelete && (
-              <button 
+              <button
                 onClick={handleDelete}
                 className="delete-post-btn"
                 aria-label={`Delete post: ${post.title}`}
@@ -52,8 +52,8 @@ function BlogPost({ post, onDelete, onEdit }) {
         <div className="blog-post-images">
           {post.images.map((image, index) => (
             <div key={image.id || index} className="blog-image-container">
-              <img 
-                src={image.url} 
+              <img
+                src={image.url}
                 alt={image.name || `Image ${index + 1}`}
                 className="blog-image"
                 loading="lazy"

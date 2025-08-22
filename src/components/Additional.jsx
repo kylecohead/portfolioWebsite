@@ -6,7 +6,7 @@ import { getUserAdditional } from '../data/additionalData.js'
 function Additional() {
   const { user } = useAuth()
   const additionalData = getUserAdditional(user?.username)
-  
+
   const tabs = [
     { key: 'projects', label: 'Projects' },
     { key: 'awards', label: 'Awards' },
@@ -26,7 +26,7 @@ function Additional() {
     const root = sectionRef.current
     if (!root) return
 
-    const variants = ['float-left','float-right','float-up','float-down','float-scale','float-tilt']
+    const variants = ['float-left', 'float-right', 'float-up', 'float-down', 'float-scale', 'float-tilt']
     const targets = Array.from(root.querySelectorAll(
       activeIdx === 0 ? '.add-grid .add-card' : '.add-list li'
     ))
@@ -58,7 +58,7 @@ function Additional() {
   }, [activeIdx])
 
   return (
-  <section ref={sectionRef} className={`additional-section tab-${activeIdx}`}>
+    <section ref={sectionRef} className={`additional-section tab-${activeIdx}`}>
       <div className="add-topbar">
         {tabs.map((t, i) => (
           <h2
@@ -82,10 +82,10 @@ function Additional() {
                 <h3>{p.title}</h3>
                 <p>{p.blurb}</p>
                 {p.docUrl && (
-                    <div className="add-actions">
-                      <a className="add-doc-link" href={p.docUrl} target="_blank" rel="noopener noreferrer">
-                        {p.docLabel ?? p.linkLabel ?? p.buttonText ?? 'Open'}
-                      </a>
+                  <div className="add-actions">
+                    <a className="add-doc-link" href={p.docUrl} target="_blank" rel="noopener noreferrer">
+                      {p.docLabel ?? p.linkLabel ?? p.buttonText ?? 'Open'}
+                    </a>
                   </div>
                 )}
               </article>

@@ -98,7 +98,7 @@ export const additionalData = {
     'user1': {
         projects: [
             {
-                title: 'Restaurant Menu Redesign',            
+                title: 'Restaurant Menu Redesign',
                 docUrl: '',
                 docLabel: '',
                 blurb: 'Redesigned the menu for a local restaurant, focusing on seasonal ingredients and cost optimisation.',

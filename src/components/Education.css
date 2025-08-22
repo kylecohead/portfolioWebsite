@@ -131,8 +131,9 @@
 
 /* Header style */
 .edu-hero {
-  margin: -14px 0 12px; /* pull up */
-  padding: 4px 0 0; 
+  margin: -14px 0 12px;
+  /* pull up */
+  padding: 4px 0 0;
 }
 
 .edu-hero-title {
@@ -321,31 +322,82 @@
 
 /* Responsive adjustments preserving sticky timeline */
 @media (max-width: 860px) {
-  .edu-hero-title { font-size: clamp(2.2rem, 8vw, 3.6rem); }
-  .edu-item { min-height: 70vh; padding:20px 18px; }
-  .edu-card { margin-top:-120px; }
-  .edu-timeline { height:72vh; }
-  .edu-line { top:4vh; height:52vh; }
+  .edu-hero-title {
+    font-size: clamp(2.2rem, 8vw, 3.6rem);
+  }
+
+  .edu-item {
+    min-height: 70vh;
+    padding: 20px 18px;
+  }
+
+  .edu-card {
+    margin-top: -120px;
+  }
+
+  .edu-timeline {
+    height: 72vh;
+  }
+
+  .edu-line {
+    top: 4vh;
+    height: 52vh;
+  }
 }
 
-@media (max-width:600px){
-  .edu-hero-title { font-size: clamp(1.9rem, 9vw, 3.1rem); }
-  .edu-item { min-height: 64vh; }
-  .edu-timeline { height:68vh; }
-  .edu-line { height:48vh; }
+@media (max-width:600px) {
+  .edu-hero-title {
+    font-size: clamp(1.9rem, 9vw, 3.1rem);
+  }
+
+  .edu-item {
+    min-height: 64vh;
+  }
+
+  .edu-timeline {
+    height: 68vh;
+  }
+
+  .edu-line {
+    height: 48vh;
+  }
 }
 
-@media (max-width:480px){
-  .edu-hero-title { font-size: clamp(1.6rem, 10vw, 2.6rem); }
-  .edu-item { min-height: 58vh; padding:18px 16px; }
-  .edu-card { margin-top:-80px; }
-  .edu-timeline { height:64vh; }
-  .edu-line { height:44vh; }
-  .edu-hero-tag { font-size:.95rem; }
+@media (max-width:480px) {
+  .edu-hero-title {
+    font-size: clamp(1.6rem, 10vw, 2.6rem);
+  }
+
+  .edu-item {
+    min-height: 58vh;
+    padding: 18px 16px;
+  }
+
+  .edu-card {
+    margin-top: -80px;
+  }
+
+  .edu-timeline {
+    height: 64vh;
+  }
+
+  .edu-line {
+    height: 44vh;
+  }
+
+  .edu-hero-tag {
+    font-size: .95rem;
+  }
 }
 
-@media (max-height:620px){
+@media (max-height:620px) {
+
   /* fallback when viewport height very small (landscape phones) */
-  .edu-item { min-height: 520px; }
-  .edu-timeline { height: calc(100vh - 140px); }
+  .edu-item {
+    min-height: 520px;
+  }
+
+  .edu-timeline {
+    height: calc(100vh - 140px);
+  }
 }

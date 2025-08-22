@@ -30,7 +30,7 @@ export const educationData = {
       ],
     },
   ],
-  
+
   'user1': [
     {
       year: '2016-2020',
@@ -47,7 +47,7 @@ export const educationData = {
       links: [],
     },
   ],
-  
+
   'user2': [
     {
       year: '2017-2021',
@@ -72,7 +72,7 @@ export const getUserEducation = (username) => {
   if (!username) {
     return educationData['author'];
   }
-  
+
   // Return user's education or author's as fallback
   return educationData[username] || educationData['author'];
 };

@@ -88,7 +88,7 @@ function BlogPostForm({ onSubmit, onCancel, initialData = null }) {
         <div className="blog-post-header">
           <h2>{initialData ? 'Edit Blog Post' : 'Create New Blog Post'}</h2>
         </div>
-        
+
         <div className="form-group">
           <label htmlFor="title">Title *</label>
           <input
@@ -142,7 +142,7 @@ function BlogPostForm({ onSubmit, onCancel, initialData = null }) {
               Add Tag
             </button>
           </div>
-          
+
           <div className="tags-display">
             {tags.map((tag, index) => (
               <span key={index} className="tag-item">
@@ -170,7 +170,7 @@ function BlogPostForm({ onSubmit, onCancel, initialData = null }) {
             onChange={handleImageUpload}
             className="file-input"
           />
-          
+
           {images.length > 0 && (
             <div className="images-preview">
               {images.map((image) => (
