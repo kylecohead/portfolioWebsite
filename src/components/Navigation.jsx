@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import './Navigation.css'
 
 function Navigation({ activeSection, onSectionChange, darkMode, onDarkModeToggle, onLoginClick, onLogoutClick, isAuthenticated }) {
+  // Auto-hide navigation on scroll down
   const [isVisible, setIsVisible] = useState(true)
   const [lastScrollY, setLastScrollY] = useState(0)
 
@@ -17,8 +18,10 @@ function Navigation({ activeSection, onSectionChange, darkMode, onDarkModeToggle
     if (y <= 0) {
       setIsVisible(true)
     } else if (y > lastScrollY && y > 100) {
+      // Hide nav when scrolling down past 100px
       setIsVisible(false)
     } else if (y < lastScrollY) {
+      // Show nav when scrolling up
       setIsVisible(true)
     }
     setLastScrollY(y)
@@ -32,6 +35,7 @@ function Navigation({ activeSection, onSectionChange, darkMode, onDarkModeToggle
   return (
     <nav className={`navigation ${isVisible ? 'nav-visible' : 'nav-hidden'}`}>
       <div className="nav-buttons">
+        {/* Navigation section buttons */}
         {navItems.map((item) => (
           <button 
             key={item.id}
@@ -44,6 +48,7 @@ function Navigation({ activeSection, onSectionChange, darkMode, onDarkModeToggle
       </div>
       
       <div className="nav-right-cluster">
+        {/* Dark/light mode toggle */}
         <div 
           className="dark-mode-toggle"
           onClick={onDarkModeToggle}
@@ -52,6 +57,7 @@ function Navigation({ activeSection, onSectionChange, darkMode, onDarkModeToggle
             {darkMode ? '☾' : '☀︎'}
           </div>
         </div>
+        {/* Login/logout button */}
         <button
           className={`nav-auth-btn ${isAuthenticated ? 'logout' : 'login'}`}
           onClick={isAuthenticated ? onLogoutClick : onLoginClick}

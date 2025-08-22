@@ -7,8 +7,8 @@ function Profile() {
   const { isAuthenticated, user } = useAuth();
   const [profileData, setProfileData] = useState(null);
   const [editing, setEditing] = useState(false);
-  const [localDraft, setLocalDraft] = useState({});
-  const [draftPhotoSrc, setDraftPhotoSrc] = useState(null);
+  const [localDraft, setLocalDraft] = useState({}); // Draft changes before saving
+  const [draftPhotoSrc, setDraftPhotoSrc] = useState(null); // Preview new photo
   const fileInputRef = useRef(null);
 
   // Load profile data when component mounts or user changes
@@ -57,17 +57,20 @@ function Profile() {
   const handleFileChange = (e) => {
     const file = e.target.files?.[0];
     if (file && file.type.startsWith('image/')) {
+      // Convert image to base64 for preview (Claude)
       const reader = new FileReader();
       reader.onload = (ev) => setDraftPhotoSrc(ev.target.result);
       reader.readAsDataURL(file);
     }
   };
 
+  // Show draft photo while editing, otherwise show saved photo
   const displayImage = editing && draftPhotoSrc ? draftPhotoSrc : profileData.profileImage;
 
   return (
     <div className="profile">
       <div className="profile-header">
+        {/* Profile photo clickable when editing */}
         <div
           className={`profile-photo ${editing ? 'editing' : ''}`}
           onClick={() => editing && fileInputRef.current?.click()}
@@ -84,7 +87,9 @@ function Profile() {
       <div className="profile-content">
         <div className="profile-section">
           <h3>My Interests</h3>
+          {/* Display mode split text by newlines */}
           {!editing && profileData.interests.split('\n').map((p, i) => <p key={i}>{p}</p>)}
+          {/* Edit mode textarea for multi line input */}
           {editing && (
             <textarea
               className="profile-edit-text"

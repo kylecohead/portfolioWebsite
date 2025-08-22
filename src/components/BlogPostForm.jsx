@@ -11,6 +11,7 @@ function BlogPostForm({ onSubmit, onCancel, initialData = null }) {
   const [errors, setErrors] = useState({});
 
   const validateForm = () => {
+    // form validation messages
     const newErrors = {};
     if (!title.trim()) newErrors.title = 'Title is required';
     else if (title.length > 80) newErrors.title = 'Title must be less than 80 characters';
