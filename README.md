@@ -123,7 +123,6 @@ All users are hardcoded demo accounts; user registration functionality is intent
 - **React 19.1.0** - Frontend framework
 - **Vite 4.6.0** - Build tool and development server
 - **CSS3** - Styling with custom properties and animations
-- **ESLint** - Code quality and consistency
 
 ## Key Features
 
