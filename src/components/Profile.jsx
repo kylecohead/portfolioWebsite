@@ -18,6 +18,15 @@ function Profile() {
     setLocalDraft(profile);
   }, [user]);
 
+  // Exit edit mode and discard changes when user logs out while editing their profile but does not save the changes
+  useEffect(() => {
+    if (!isAuthenticated && editing) {
+      setEditing(false);
+      setLocalDraft({...profileData});
+      setDraftPhotoSrc(null);
+    }
+  }, [isAuthenticated, editing, profileData]);
+
   // should not happenS
   if (!profileData) {
     return <div className="profile">Loading...</div>;
