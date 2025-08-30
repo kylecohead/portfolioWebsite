@@ -20,41 +20,43 @@ The website uses React for component-based architecture, Vite for fast developme
 
 ```
 25964917-rw343-project1/
-├── public/
-│   ├── profile-photo.jpg       # Default profile image
-│   ├── *.png                   # Company logos and project images
-│   └── *.pdf                   # Transcripts and certificates
-├── src/
-│   ├── components/            # React components
-│   │   ├── BlogPost.jsx      # Individual blog post display
-│   │   ├── BlogPostForm.jsx  # Blog post creation/editing form
-│   │   ├── BlogSection.jsx   # Main blog functionality
-│   │   ├── Education.jsx     # Education with animated timeline
-│   │   ├── Experience.jsx    # Work experience cards
-│   │   ├── LoginForm.jsx     # User login form
-│   │   ├── LoginModal.jsx    # Login modal dialog
-│   │   ├── Navigation.jsx    # Top navigation bar
-│   │   ├── Profile.jsx       # User profile management
-│   │   ├── Projects.jsx      # Projects showcase
-│   │   └── Additional.jsx    # Additional content section
-│   ├── context/
-│   │   └── AuthContext.jsx   # Authentication state management
-│   ├── data/
-│   │   ├── blogData.js       # Blog post operations and storage
-│   │   ├── userData.js       # User profile data management
-│   │   ├── educationData.js  # User specific education content
-│   │   ├── experienceData.js # User specific work experience and skills
-│   │   └── additionalData.js # User specific projects, awards, certifications
-│   ├── App.jsx               # Main application component
-│   ├── main.jsx              # Application entry point
-│   ├── App.css               # Global styles
-│   └── index.css             # Base CSS styles
-├── eslint.config.js          # ESLint configuration
-├── vite.config.js            # Vite configuration
-├── package.json              # Dependencies and scripts
-├── Makefile                  # Build automation
-├── index.html                # HTML entry point
-└── README.md                 # Project documentation
+├── Code/                      # All project code files
+│   ├── public/
+│   │   ├── profile-photo.jpg       # Default profile image
+│   │   ├── *.png                   # Company logos and project images
+│   │   └── *.pdf                   # Transcripts and certificates
+│   ├── src/
+│   │   ├── components/            # React components
+│   │   │   ├── BlogPost.jsx      # Individual blog post display
+│   │   │   ├── BlogPostForm.jsx  # Blog post creation/editing form
+│   │   │   ├── BlogSection.jsx   # Main blog functionality
+│   │   │   ├── Education.jsx     # Education with animated timeline
+│   │   │   ├── Experience.jsx    # Work experience cards
+│   │   │   ├── LoginForm.jsx     # User login form
+│   │   │   ├── LoginModal.jsx    # Login modal dialog
+│   │   │   ├── Navigation.jsx    # Top navigation bar
+│   │   │   ├── Profile.jsx       # User profile management
+│   │   │   ├── Projects.jsx      # Projects
+│   │   │   └── Additional.jsx    # Additional content
+│   │   ├── context/
+│   │   │   └── AuthContext.jsx   # Authentication state management
+│   │   ├── data/
+│   │   │   ├── blogData.js       # Blog post operations and storage
+│   │   │   ├── userData.js       # User profile data management
+│   │   │   ├── educationData.js  # User specific education content
+│   │   │   ├── experienceData.js # User specific work experience and skills
+│   │   │   └── additionalData.js # User specific projects, awards, certifications
+│   │   ├── App.jsx               # Main application component
+│   │   ├── main.jsx              # Application entry point
+│   │   ├── App.css               # Global styles
+│   │   └── index.css             # Base CSS styles
+│   ├── eslint.config.js          # ESLint configuration
+│   ├── vite.config.js            # Vite configuration
+│   ├── package.json              # Dependencies and scripts
+│   ├── Makefile                  # Build automation
+│   ├── index.html                # HTML entry point
+│   └── .gitignore                # Git ignore
+└── README.md                     # Project documentation
 ```
 
 ## How to Run the Makefile
@@ -85,11 +87,14 @@ make build     # Build the project for production
 make clean     # Remove node_modules and dist folders
 ```
 
-### Quick Setup for TAs
+### Quick Setup for teaching assistants
 
 ```bash
 # Navigate to project directory
 cd 25964917-rw343-project1
+
+# Navigate to Code directory
+cd Code
 
 # Install dependencies (this creates node_modules locally)
 make install
