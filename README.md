@@ -76,3 +76,5 @@ Once running, the application is available at:
 ```
 http://localhost:5173/
 ```
+
+---
